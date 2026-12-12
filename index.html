@@ -1,0 +1,3448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Kitchen Manager" />
+  <title>Kitchen Manager</title>
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --primary-light: #1a6b80;
+      --accent: #2563eb;
+      --warm-accent: #e36414;
+      --success-btn: #16a34a;
+      --bg: #f4f7f8;
+      --card-bg: #ffffff;
+      --text: #1a202c;
+      --text-muted: #5a6778;
+      --border: #dce4e8;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --nav-bg: #ffffff;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      --nav-clearance: 48px;
+    }
+
+    body.dark {
+      --bg: #0f171a;
+      --card-bg: #182429;
+      --text: #edf2f7;
+      --text-muted: #94a3b8;
+      --border: #28383f;
+      --nav-bg: #141f24;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: calc(74px + var(--nav-clearance));
+      transition: background 0.2s, color 0.2s;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card-bg);
+      color: var(--text);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ai-pill {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ai-pill.warn {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+
+    .theme-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    main {
+      padding: 14px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2, .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin: 12px 0 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      margin: 8px 0 2px;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .source-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .source-box .source-title {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .source-box input[type="file"] {
+      width: 100%;
+      font-size: 0.82rem;
+      margin: 0;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-blue {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-green {
+      background: var(--success-btn);
+      color: #ffffff;
+    }
+
+    .btn-warm {
+      background: var(--warm-accent);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .filter-chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .filter-chip {
+      padding: 7px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-chip.selected {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .buffer-note {
+      font-size: 0.84rem;
+      color: #2563eb;
+      margin: 6px 0 8px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    body.dark .buffer-note {
+      color: #60a5fa;
+    }
+
+    .strict-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin: 12px 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .strict-box strong {
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+
+    .strict-box span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .strict-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .mode-btn.active-add {
+      background: var(--success-btn);
+      color: #ffffff;
+    }
+
+    .mode-btn.active-remove {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .inv-count-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 4px 2px 10px;
+      font-weight: 600;
+    }
+
+    .inv-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .inv-card-left {
+      flex: 1 1 auto;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .inv-item-title {
+      margin: 0 0 7px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .inv-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .loc-tag {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    body.dark .loc-tag {
+      background: rgba(148, 163, 184, 0.18);
+      color: #e2e8f0;
+    }
+
+    .tap-edit-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stepper-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-chip {
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    body.dark .qty-chip {
+      background: rgba(59, 130, 246, 0.22);
+      color: #bfdbfe;
+    }
+
+    .recipe-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .recipe-cover {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+      background: #133640;
+    }
+
+    .recipe-photo-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .recipe-photo-thumb-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .recipe-photo-thumb {
+      width: 100%;
+      height: 92px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .recipe-photo-remove-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: rgba(220, 38, 38, 0.92);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 3px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .recipe-body {
+      padding: 16px;
+    }
+
+    .recipe-top-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .recipe-check {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .recipe-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .chip-purple { background: #f3e8ff; color: #6b21a8; }
+    .chip-blue { background: #eff6ff; color: #1d4ed8; }
+    .chip-neutral { background: #f1f5f9; color: #334155; }
+    .chip-notes { background: #fef3c7; color: #b45309; }
+
+    body.dark .chip-purple { background: rgba(168, 85, 247, 0.22); color: #e9d5ff; }
+    body.dark .chip-blue { background: rgba(59, 130, 246, 0.22); color: #bfdbfe; }
+    body.dark .chip-neutral { background: rgba(148, 163, 184, 0.18); color: #e2e8f0; }
+    body.dark .chip-notes { background: rgba(245, 158, 11, 0.22); color: #fde68a; }
+
+    .recipe-scale-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .recipe-scale-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .recipe-scale-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .recipe-scale-input {
+      width: 92px !important;
+      padding: 6px 10px !important;
+      margin-bottom: 0 !important;
+      font-size: 0.9rem !important;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 9px !important;
+    }
+
+    .recipe-scale-suffix {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .recipe-card-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .action-tile-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .action-tile-btn.danger-text {
+      color: var(--danger);
+    }
+
+    .custom-cat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .history-item:last-child { border-bottom: none; }
+    .history-item strong { display: block; font-size: 0.95rem; }
+    .history-item span { font-size: 0.8rem; color: var(--text-muted); }
+
+    .meal-suggestion-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 2px calc(10px + var(--nav-clearance));
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 2px;
+      cursor: pointer;
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+    }
+
+    .nav-btn.active { color: var(--accent); }
+    body.dark .nav-btn.active { color: #60a5fa; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 28, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--card-bg);
+      color: var(--text);
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 10px;
+      color: var(--text);
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .walkthrough-steps {
+      margin: 12px 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      line-height: 1.48;
+    }
+
+    .walkthrough-steps li { margin-bottom: 7px; }
+    .walkthrough-steps a { color: var(--accent); font-weight: 600; }
+
+    .status-msg {
+      font-size: 0.85rem;
+      min-height: 20px;
+      margin: 6px 0 10px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .status-msg.error { color: var(--danger); }
+    .status-msg.ok { color: var(--success); }
+
+    .toast {
+      position: fixed;
+      bottom: calc(80px + var(--nav-clearance));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a202c;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .toast.show { opacity: 1; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .checkbox-row input { width: 18px; height: 18px; margin: 0; }
+
+    .muted-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0;
+      line-height: 1.44;
+    }
+
+    .ios-guide-card {
+      display: none;
+      border-color: var(--accent);
+    }
+
+    .ios-guide-card.visible {
+      display: block;
+    }
+
+    .ios-steps {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+      font-size: 0.88rem;
+      line-height: 1.48;
+      color: var(--text);
+    }
+
+    .ios-steps li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-group">
+      <div class="brand-icon">KM</div>
+      <h1>Kitchen Manager</h1>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="header-key-btn" class="ai-pill" onclick="openApiKeyWalkthrough('Update or test your Google AI Studio Gemini API key below:')">
+        AI: Ready
+      </button>
+      <button type="button" class="theme-circle-btn" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle theme">
+        &#9790;
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. INVENTORY VIEW -->
+    <section id="view-inventory" class="view active">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <h2 style="margin:0;">Update Kitchen with Plain English</h2>
+          <button type="button" class="btn btn-outline btn-sm" onclick="toggleManualEntryBox()">+ Manual Entry</button>
+        </div>
+
+        <div class="mode-switch">
+          <button type="button" id="mode-add-btn" class="mode-btn active-add" onclick="setInventoryMode('add')">+ Add to Kitchen</button>
+          <button type="button" id="mode-remove-btn" class="mode-btn" onclick="setInventoryMode('remove')">- Use / Remove</button>
+        </div>
+
+        <div id="manual-entry-box" style="display:none;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;">
+          <label class="field-label" style="margin-top:0;" for="man-item-name">Item Name</label>
+          <input type="text" id="man-item-name" placeholder="e.g., Dried Black Beans" />
+          <div class="row-2">
+            <div>
+              <label class="field-label" style="margin-top:0;" for="man-item-qty">Quantity</label>
+              <input type="number" id="man-item-qty" inputmode="decimal" placeholder="e.g., 2" />
+            </div>
+            <div>
+              <label class="field-label" style="margin-top:0;" for="man-item-unit">Unit / Size</label>
+              <input type="text" id="man-item-unit" placeholder="e.g., lb bags" />
+            </div>
+          </div>
+          <label class="field-label" style="margin-top:0;" for="man-item-loc">Storage Location</label>
+          <select id="man-item-loc">
+            <option value="Pantry">Pantry</option>
+            <option value="Fridge">Fridge</option>
+            <option value="Freezer">Freezer</option>
+            <option value="Spices">Spices</option>
+          </select>
+          <button type="button" class="btn btn-green btn-block" onclick="saveManualInventoryItem()">Save Manual Item</button>
+        </div>
+
+        <textarea id="ai-pantry-input" placeholder="e.g., I have 3 ten ounce cans of cream of chicken soup, 2 lbs of ground beef, and a dozen eggs..."></textarea>
+        <p class="muted-note" style="margin-bottom:12px;">AI will automatically consolidate matching items (e.g., 3 cans + 2 cans = 5 cans).</p>
+        <button type="button" id="btn-ai-pantry" class="btn btn-blue btn-block" onclick="consolidatePantryWithAI()">
+          Process with AI
+        </button>
+      </div>
+
+      <div class="card">
+        <h3>Scan Receipt or Inventory Photo</h3>
+        <p class="muted-note">Take a photo or choose a stored photo of a receipt or shelf straight into your stock.</p>
+        <div class="row-2" style="margin-bottom:10px;">
+          <div class="source-box">
+            <span class="source-title">Take Photo</span>
+            <input type="file" id="pantry-camera-input" accept="image/*" capture="environment" />
+          </div>
+          <div class="source-box">
+            <span class="source-title">Choose Stored Photo</span>
+            <input type="file" id="pantry-gallery-input" accept="image/*" />
+          </div>
+        </div>
+        <img id="pantry-scan-preview" alt="Inventory scan preview" style="display:none;width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin-bottom:10px;border:1px solid var(--border);" />
+        <button type="button" id="btn-scan-pantry" class="btn btn-outline btn-block" onclick="scanImageWithAI('pantry')">Scan to Inventory</button>
+      </div>
+
+      <input type="text" id="inventory-search" placeholder="Search kitchen items..." oninput="renderPantry()" />
+
+      <div id="location-pills" class="pill-row"></div>
+      <div id="pantry-count-label" class="inv-count-label">0 items shown (0 total)</div>
+      <div id="pantry-list"></div>
+    </section>
+
+    <!-- 2. MEAL AI VIEW -->
+    <section id="view-meal-ai" class="view">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <h2 style="margin:0;">AI Meal Generator</h2>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetMealFilters()">Reset</button>
+        </div>
+        <p class="muted-note">Select any combination of options below (or leave blank for anything). AI will prioritize using what is already in your kitchen and include exact measurements for every ingredient.</p>
+
+        <label class="field-label">1. MEAL TYPE (MULTI-SELECT)</label>
+        <div id="meal-type-chips" class="filter-chip-group"></div>
+
+        <label class="field-label">2. HOW IT IS COOKED (MULTI-SELECT)</label>
+        <div id="cook-method-chips" class="filter-chip-group"></div>
+        <p class="buffer-note">Note: Pressure-cooked / Instant Pot meals automatically include a +15 min pressurization buffer in their total time.</p>
+
+        <label class="field-label">3. TOTAL TIME REQUIRED (MULTI-SELECT)</label>
+        <div id="time-bracket-chips" class="filter-chip-group"></div>
+
+        <label class="strict-box" for="only-use-inventory">
+          <div>
+            <strong>Only use what I already have</strong>
+            <span>Uncheck to allow extra ingredients (includes a shopping list)</span>
+          </div>
+          <input type="checkbox" id="only-use-inventory" checked />
+        </label>
+
+        <label class="field-label" for="meal-ai-prompt">ADDITIONAL NOTES / SPECIAL REQUESTS</label>
+        <textarea id="meal-ai-prompt" placeholder="e.g., Make a large batch for leftovers, use up the ground beef first, high protein..."></textarea>
+
+        <button type="button" id="btn-generate-meals" class="btn btn-blue btn-block" onclick="generateMealSuggestions()">
+          Suggest Meals from My Kitchen
+        </button>
+      </div>
+
+      <div id="meal-ai-results"></div>
+    </section>
+
+    <!-- 3. RECIPES VIEW -->
+    <section id="view-recipes" class="view">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+          <h2 style="margin:0;">My Recipes</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="btn-cook-selected" class="btn btn-warm btn-sm" style="display:none;" onclick="cookSelectedRecipes()">Cook Selected</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openCategoryManager()">+ Category</button>
+            <button type="button" class="btn btn-blue btn-sm" onclick="openRecipeForm()">+ Add Recipe</button>
+          </div>
+        </div>
+        <input type="text" id="recipe-search" placeholder="Search recipes, categories, or ingredients..." oninput="renderRecipes()" />
+        <div id="category-pills" class="pill-row"></div>
+      </div>
+
+      <div class="card">
+        <h3>Scan Recipe Photo</h3>
+        <p class="muted-note">Take a picture with the camera or choose a stored photo to extract the recipe text. You can add or remove photos on any recipe anytime.</p>
+        <div class="row-2" style="margin-bottom:10px;">
+          <div class="source-box">
+            <span class="source-title">Take Photo</span>
+            <input type="file" id="recipe-camera-input" accept="image/*" capture="environment" />
+          </div>
+          <div class="source-box">
+            <span class="source-title">Choose Stored Photo</span>
+            <input type="file" id="recipe-gallery-input" accept="image/*" />
+          </div>
+        </div>
+        <img id="recipe-scan-preview" alt="Recipe scan preview" style="display:none;width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin-bottom:10px;border:1px solid var(--border);" />
+        <button type="button" id="btn-scan-recipe" class="btn btn-blue btn-block" onclick="scanImageWithAI('recipe')">Extract Recipe</button>
+      </div>
+
+      <div id="recipe-list"></div>
+    </section>
+
+    <!-- 4. HISTORY VIEW -->
+    <section id="view-history" class="view">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <h2 style="margin:0;">Usage &amp; Cooking History</h2>
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearHistory()">Clear</button>
+        </div>
+        <p class="muted-note">Tracks meals cooked, inventory updates, and backup/restore actions.</p>
+        <div id="history-list"></div>
+      </div>
+    </section>
+
+    <!-- 5. SETTINGS VIEW -->
+    <section id="view-settings" class="view">
+      <div id="ios-home-guide-card" class="card ios-guide-card">
+        <h2>Use on iPhone (Add to Home Screen)</h2>
+        <p class="muted-note" style="margin-bottom:6px;">
+          Your inventory, recipes, photos, and API key stay saved on this iPhone in browser storage (<strong id="storage-persist-status">Checking storage...</strong>).
+        </p>
+        <ol class="ios-steps">
+          <li>Open this page in <strong>Safari</strong> over HTTPS.</li>
+          <li>Tap the <strong>Share</strong> button, then tap <strong>Add to Home Screen</strong>.</li>
+          <li>Launch <strong>Kitchen Manager</strong> from your Home Screen so its data stays in its own app storage, and export a <strong>.JSON</strong> backup below before clearing Safari website data.</li>
+        </ol>
+        <button type="button" class="btn btn-outline btn-block" onclick="exportBackupFile()">Save JSON Backup Now</button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <label for="nav-clearance-slider" style="margin:0;font-size:0.95rem;font-weight:700;color:var(--text);">Bottom Navigation Bar Clearance</label>
+          <strong id="nav-clearance-label" style="color:var(--accent);">48px</strong>
+        </div>
+        <input type="range" id="nav-clearance-slider" min="0" max="96" step="4" value="48" oninput="setNavClearance(this.value)" />
+      </div>
+
+      <div class="card">
+        <h2>Backup &amp; Restore All Data</h2>
+        <p class="muted-note">Export your inventory, recipes (including multiple categories, saved photos, and notes), and usage history as JSON before updating your app or moving devices.</p>
+        <div class="row-2" style="margin-bottom:10px;">
+          <button type="button" class="btn btn-blue" onclick="exportBackupFile()">Download .JSON</button>
+          <button type="button" class="btn btn-outline" onclick="copyBackupClipboard()">Copy JSON</button>
+        </div>
+        <div class="row-2" style="margin-bottom:10px;">
+          <button type="button" class="btn btn-outline" onclick="triggerImportFile()">Import .JSON File</button>
+          <button type="button" class="btn btn-outline" onclick="togglePasteBox()">Paste JSON</button>
+        </div>
+        <input type="file" id="import-json-file" accept=".json,application/json" style="display:none;" onchange="handleBackupFileSelected(event)" />
+        <div id="paste-json-area" style="display:none;">
+          <textarea id="import-json-text" placeholder="Paste Kitchen Manager JSON backup here..."></textarea>
+          <button type="button" class="btn btn-warm btn-block" onclick="importBackupData()">Restore Pasted JSON</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Gemini API Key</h2>
+        <p class="muted-note">Stored locally on this device and verified automatically before AI requests.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <span id="settings-key-status" style="font-size:0.88rem;font-weight:600;">Checking API key...</span>
+          <button type="button" class="btn btn-sm" onclick="openApiKeyWalkthrough('Enter or update your Google AI Studio Gemini API key:')">Configure Key</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ORIGINAL 5 BOTTOM BUTTONS -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-view="inventory" onclick="switchView('inventory', this)">
+      <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      <span>Inventory</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="meal-ai" onclick="switchView('meal-ai', this)">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><circle cx="8.5" cy="9.5" r="1"/><circle cx="10.5" cy="14.5" r="1"/><circle cx="14.5" cy="15.5" r="1"/></svg>
+      <span>Meal AI</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="recipes" onclick="switchView('recipes', this)">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Recipes</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="history" onclick="switchView('history', this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      <span>History</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="settings" onclick="switchView('settings', this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- CUSTOM CATEGORIES MANAGER MODAL -->
+  <div id="category-manager-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;">Custom Recipe Categories</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeCategoryManager()">Close</button>
+      </div>
+      <p class="muted-note">Create custom categories to filter your recipes and select one or more on any recipe.</p>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input type="text" id="new-custom-category-input" placeholder="e.g., Ninja Foodi, Dressings, Copycat..." style="margin-bottom:0;flex:1;" />
+        <button type="button" class="btn btn-blue" onclick="addCustomCategoryFromModal()">Add</button>
+      </div>
+      <div id="custom-categories-list"></div>
+    </div>
+  </div>
+
+  <!-- EDIT INVENTORY ITEM MODAL -->
+  <div id="item-edit-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;">Edit Item</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeItemEditModal()">Close</button>
+      </div>
+      <input type="hidden" id="edit-inv-index" />
+
+      <label class="field-label" style="margin-top:0;" for="edit-inv-name">Item Name</label>
+      <input type="text" id="edit-inv-name" />
+
+      <div class="row-2">
+        <div>
+          <label class="field-label" style="margin-top:0;" for="edit-inv-qty">Quantity</label>
+          <input type="number" id="edit-inv-qty" inputmode="decimal" step="any" />
+        </div>
+        <div>
+          <label class="field-label" style="margin-top:0;" for="edit-inv-unit">Unit / Size</label>
+          <input type="text" id="edit-inv-unit" placeholder="e.g., lb bags, cans" />
+        </div>
+      </div>
+
+      <label class="field-label" style="margin-top:0;" for="edit-inv-location">Storage Location</label>
+      <select id="edit-inv-location">
+        <option value="Pantry">Pantry</option>
+        <option value="Fridge">Fridge</option>
+        <option value="Freezer">Freezer</option>
+        <option value="Spices">Spices</option>
+      </select>
+
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:8px;">
+        <button type="button" class="btn btn-danger" onclick="deleteItemFromModal()">Delete</button>
+        <button type="button" class="btn btn-blue" onclick="saveItemFromModal()">Save Item</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECIPE ADD/EDIT MODAL -->
+  <div id="recipe-form-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="recipe-form-title">Add Recipe</h3>
+      <input type="hidden" id="edit-recipe-id" />
+
+      <label class="field-label" style="margin-top:0;" for="rec-title">Recipe Name</label>
+      <input type="text" id="rec-title" placeholder="e.g., Glorified Pork Chops" />
+
+      <label class="field-label" style="margin-top:0;">Categories (Select One or More)</label>
+      <div id="rec-category-chips" class="filter-chip-group"></div>
+
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <input type="text" id="rec-new-category-input" placeholder="Add another category..." style="margin-bottom:0;flex:1;" />
+        <button type="button" class="btn btn-outline btn-sm" onclick="addCategoryFromRecipeForm()">+ Add</button>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label class="field-label" style="margin-top:0;" for="rec-method">Cooking Method</label>
+          <input type="text" id="rec-method" placeholder="e.g., Oven, Bread, Ninja Foodi" />
+        </div>
+        <div>
+          <label class="field-label" style="margin-top:0;" for="rec-servings">Servings / Yield</label>
+          <input type="text" id="rec-servings" placeholder="e.g., 4 or 12 rolls" />
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label" style="margin-top:0;" for="rec-cook-mins">Cook Time (total minutes)</label>
+        <input type="number" id="rec-cook-mins" inputmode="numeric" placeholder="e.g., 135 (2h 15m)" />
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="rec-pressure-cooker" />
+        <span>Pressure Cooker recipe (+15 min pressurization time)</span>
+      </label>
+
+      <label class="field-label" style="margin-top:0;" for="rec-notes">Notes (optional)</label>
+      <input type="text" id="rec-notes" placeholder="e.g., Thick texture without dill" />
+
+      <label class="field-label" style="margin-top:0;">Recipe Photos (Optional — Add or Remove Anytime)</label>
+      <div id="rec-existing-photos" class="recipe-photo-strip"></div>
+      <div class="row-2" style="margin-bottom:10px;">
+        <div class="source-box">
+          <span class="source-title">Take Photo</span>
+          <input type="file" id="rec-photo-camera" accept="image/*" capture="environment" multiple />
+        </div>
+        <div class="source-box">
+          <span class="source-title">Choose Stored Photos</span>
+          <input type="file" id="rec-photo-gallery" accept="image/*" multiple />
+        </div>
+      </div>
+      <div id="rec-staged-photos" class="recipe-photo-strip"></div>
+
+      <label class="field-label" style="margin-top:0;" for="rec-ingredients">Ingredients (one per line)</label>
+      <textarea id="rec-ingredients" placeholder="1 30 ounce package Essential Everyday Potato Crowns&#10;3 10 ounce cans enchilada sauce&#10;1 tablespoon ground cumin"></textarea>
+
+      <label class="field-label" style="margin-top:0;" for="rec-instructions">Instructions (one step per line)</label>
+      <textarea id="rec-instructions" placeholder="Place potatoes in the bottom of a greased 13x9-inch baking dish.&#10;In large bowl, combine enchilada sauce and ground cumin..."></textarea>
+
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button type="button" class="btn btn-outline" style="flex:1;" onclick="closeRecipeForm()">Cancel</button>
+        <button type="button" class="btn btn-warm" style="flex:1;" onclick="autoCategorizeRecipe()">AI Categorize</button>
+        <button type="button" class="btn" style="flex:1;" onclick="saveRecipe()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECIPE DETAIL MODAL -->
+  <div id="recipe-detail-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" id="recipe-detail-content"></div>
+  </div>
+
+  <!-- GEMINI API KEY WALKTHROUGH MODAL -->
+  <div id="api-key-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="km-modal-title">
+    <div class="modal-card">
+      <h3 id="km-modal-title">Set Up Your Free Gemini API Key</h3>
+      <p id="km-modal-reason" style="margin:0;font-size:0.9rem;opacity:0.9;">
+        Kitchen Manager needs a working Google AI Studio API key for Meal AI, recipe scanning, and inventory updates.
+      </p>
+      <ol class="walkthrough-steps">
+        <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with your Google account.</li>
+        <li>Tap <strong>Create API key</strong> and copy the key (starts with <code>AIza...</code> or <code>AQ....</code>).</li>
+        <li>Ensure Application Restrictions are set to <strong>None</strong>, paste below, and tap <strong>Verify &amp; Save</strong>.</li>
+      </ol>
+      <label class="field-label" style="margin-top:0;" for="km-api-key-input">Gemini API Key</label>
+      <input
+        id="km-api-key-input"
+        type="password"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="AIzaSy... or AQ...."
+      />
+      <div id="km-key-status" class="status-msg"></div>
+      <div style="display:flex;gap:10px;">
+        <button type="button" class="btn btn-outline" style="flex:1;" onclick="closeApiKeyWalkthrough()">Later</button>
+        <button type="button" id="km-key-save" class="btn btn-blue" style="flex:2;" onclick="handleSaveApiKey()">Verify &amp; Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_RECIPES = 'km_recipes_v1';
+    const STORAGE_CUSTOM_CATEGORIES = 'km_custom_categories_v1';
+    const STORAGE_PANTRY = 'km_pantry_v1';
+    const STORAGE_HISTORY = 'km_history_v1';
+    const STORAGE_THEME = 'km_theme_v1';
+    const STORAGE_CLEARANCE = 'km_nav_clearance_v1';
+    const API_KEY_STORAGE = 'gemini_api_key';
+    const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+    const STORAGE_LOCATIONS = ['All', 'Fridge', 'Freezer', 'Pantry', 'Spices'];
+    const DEFAULT_CATEGORIES = ['Dinner', 'Baking', 'Pressure Cooker', 'Soup & Stew', 'Breakfast', 'Dessert', 'Condiments & Sauces'];
+
+    const MEAL_TYPES = ['Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Appetizer', 'Snack', 'Soup / Stew'];
+    const COOK_METHODS = ['Instant Pot', 'Slow Cooker', 'Rice Cooker', 'Stovetop', 'Oven', 'Air Fryer', 'No-Cook'];
+    const TIME_BRACKETS = ['15 mins or less', '30 mins or less', '1 hour or less', '1–2 hours', '2–3 hours', 'Over 3 hours'];
+
+    let recipes = loadInitialRecipes();
+    let customCategories = loadInitialCustomCategories();
+    let pantry = loadInitialPantry();
+    let historyLog = loadInitialHistory();
+    let selectedRecipeIds = new Set();
+    let recipeScaleInputs = new Map(); // recipeId -> raw string (up to 3 decimals)
+    let lastMealSuggestions = [];
+    let activeCategory = 'All';
+    let activeLocationFilter = 'All';
+    let inventoryAiMode = 'add';
+    let selectedMealTypes = new Set();
+    let selectedCookMethods = new Set();
+    let selectedTimeBrackets = new Set();
+    let activeScanFiles = { recipe: null, pantry: null };
+    let formSelectedCategories = new Set();
+    let formExistingPhotoIds = [];
+    let formStagedPhotos = []; // { id, dataUrl }
+    let db = null;
+
+    const UNICODE_FRACTIONS = {
+      '¼': 0.25,
+      '½': 0.5,
+      '¾': 0.75,
+      '⅐': 1 / 7,
+      '⅑': 1 / 9,
+      '⅒': 0.1,
+      '⅓': 1 / 3,
+      '⅔': 2 / 3,
+      '⅕': 0.2,
+      '⅖': 0.4,
+      '⅗': 0.6,
+      '⅘': 0.8,
+      '⅙': 1 / 6,
+      '⅚': 5 / 6,
+      '⅛': 0.125,
+      '⅜': 0.375,
+      '⅝': 0.625,
+      '⅞': 0.875
+    };
+
+    function sanitizeScaleInputString(raw) {
+      let cleaned = String(raw ?? '').replace(/[^0-9.]/g, '');
+      const firstDot = cleaned.indexOf('.');
+      if (firstDot !== -1) {
+        const intPart = cleaned.slice(0, firstDot + 1);
+        const decPart = cleaned.slice(firstDot + 1).replace(/\./g, '').slice(0, 3);
+        cleaned = intPart + decPart;
+      }
+      return cleaned;
+    }
+
+    function getRecipeScaleFactor(recipeId) {
+      const raw = recipeScaleInputs.get(recipeId);
+      if (raw === undefined || raw === '') return 1;
+      const parsed = parseFloat(raw);
+      return Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+    }
+
+    function getRecipeScaleDisplay(recipeId) {
+      const raw = recipeScaleInputs.get(recipeId);
+      return raw !== undefined ? raw : '1';
+    }
+
+    function formatScaledNumber(value) {
+      if (!Number.isFinite(value)) return '0';
+      const rounded = Math.round(value * 1000) / 1000;
+      return String(rounded);
+    }
+
+    function scaleIngredientLine(line, scaleFactor) {
+      const text = String(line || '').trim();
+      if (!text) return '';
+      if (!Number.isFinite(scaleFactor) || scaleFactor <= 0 || Math.abs(scaleFactor - 1) < 1e-9) {
+        return text;
+      }
+
+      const mixedFracMatch = text.match(/^(\d+(?:\.\d+)?)\s+(\d+)\s*\/\s*(\d+)(?=\s|$|[a-zA-Z(])/);
+      if (mixedFracMatch) {
+        const whole = parseFloat(mixedFracMatch[1]);
+        const num = parseFloat(mixedFracMatch[2]);
+        const den = parseFloat(mixedFracMatch[3]);
+        if (den !== 0) {
+          const total = (whole + num / den) * scaleFactor;
+          return formatScaledNumber(total) + text.slice(mixedFracMatch[0].length);
+        }
+      }
+
+      const fracChars = Object.keys(UNICODE_FRACTIONS).join('');
+      const mixedUniMatch = text.match(new RegExp(`^(\\d+(?:\\.\\d+)?)\\s*([${fracChars}])(?=\\s|$|[a-zA-Z(])`));
+      if (mixedUniMatch) {
+        const whole = parseFloat(mixedUniMatch[1]);
+        const fracVal = UNICODE_FRACTIONS[mixedUniMatch[2]] || 0;
+        const total = (whole + fracVal) * scaleFactor;
+        return formatScaledNumber(total) + text.slice(mixedUniMatch[0].length);
+      }
+
+      const simpleFracMatch = text.match(/^(\d+)\s*\/\s*(\d+)(?=\s|$|[a-zA-Z(])/);
+      if (simpleFracMatch) {
+        const num = parseFloat(simpleFracMatch[1]);
+        const den = parseFloat(simpleFracMatch[2]);
+        if (den !== 0) {
+          const total = (num / den) * scaleFactor;
+          return formatScaledNumber(total) + text.slice(simpleFracMatch[0].length);
+        }
+      }
+
+      const uniOnlyMatch = text.match(new RegExp(`^([${fracChars}])(?=\\s|$|[a-zA-Z(])`));
+      if (uniOnlyMatch) {
+        const fracVal = UNICODE_FRACTIONS[uniOnlyMatch[1]] || 0;
+        const total = fracVal * scaleFactor;
+        return formatScaledNumber(total) + text.slice(uniOnlyMatch[0].length);
+      }
+
+      const numMatch = text.match(/^(\d+(?:\.\d+)?)(?=\s|$|[a-zA-Z(])/);
+      if (numMatch) {
+        const baseNum = parseFloat(numMatch[1]);
+        const total = baseNum * scaleFactor;
+        return formatScaledNumber(total) + text.slice(numMatch[0].length);
+      }
+
+      return `${formatScaledNumber(scaleFactor)}x ${text}`;
+    }
+
+    function handleRecipeScaleInput(recipeId, rawValue) {
+      const sanitized = sanitizeScaleInputString(rawValue);
+      recipeScaleInputs.set(recipeId, sanitized);
+
+      document.querySelectorAll(`[data-scale-input="${recipeId}"]`).forEach((el) => {
+        if (el.value !== sanitized) {
+          el.value = sanitized;
+        }
+      });
+
+      const factor = getRecipeScaleFactor(recipeId);
+      const modalIngList = document.getElementById(`modal-ing-list-${recipeId}`);
+      if (modalIngList) {
+        const recipe = recipes.find((r) => r.id === recipeId);
+        if (recipe) {
+          modalIngList.innerHTML = (recipe.ingredients || [])
+            .map((i) => `<li style="margin-bottom:4px;">${scaleIngredientLine(i, factor)}</li>`)
+            .join('');
+        }
+      }
+    }
+
+    function handleRecipeScaleBlur(recipeId) {
+      const currentRaw = recipeScaleInputs.get(recipeId);
+      const parsed = parseFloat(currentRaw);
+      if (!currentRaw || !Number.isFinite(parsed) || parsed <= 0) {
+        recipeScaleInputs.set(recipeId, '1');
+        document.querySelectorAll(`[data-scale-input="${recipeId}"]`).forEach((el) => {
+          el.value = '1';
+        });
+      }
+    }
+
+    function normalizeCategoryList(rawCats, fallbackSingle = '') {
+      const list = [];
+      if (Array.isArray(rawCats)) {
+        for (const c of rawCats) {
+          const clean = String(c || '').trim();
+          if (clean) list.push(clean);
+        }
+      } else if (typeof rawCats === 'string' && rawCats.trim()) {
+        for (const part of rawCats.split(',')) {
+          const clean = part.trim();
+          if (clean) list.push(clean);
+        }
+      }
+      if (!list.length && fallbackSingle) {
+        const cleanFallback = String(fallbackSingle).trim();
+        if (cleanFallback) list.push(cleanFallback);
+      }
+      if (!list.length) list.push('Dinner');
+
+      const seen = new Set();
+      return list.filter((item) => {
+        const key = item.toLowerCase();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+
+    function loadInitialCustomCategories() {
+      try {
+        const raw = localStorage.getItem(STORAGE_CUSTOM_CATEGORIES);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed)
+          ? [...new Set(parsed.map((c) => String(c || '').trim()).filter(Boolean))]
+          : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function persistCustomCategories() {
+      customCategories = [...new Set(customCategories.map((c) => String(c || '').trim()).filter(Boolean))];
+      localStorage.setItem(STORAGE_CUSTOM_CATEGORIES, JSON.stringify(customCategories));
+      renderCategoryPills();
+      renderFormCategoryChips();
+      renderCustomCategoriesManagerList();
+    }
+
+    function ensureCategoryRegistered(catName) {
+      const clean = String(catName || '').trim();
+      if (!clean || clean.toLowerCase() === 'all') return;
+      const existsInDefaults = DEFAULT_CATEGORIES.some((d) => d.toLowerCase() === clean.toLowerCase());
+      const existsInCustom = customCategories.some((c) => c.toLowerCase() === clean.toLowerCase());
+      if (!existsInDefaults && !existsInCustom) {
+        customCategories.push(clean);
+        persistCustomCategories();
+      }
+    }
+
+    function ensureCategoriesRegistered(catArray) {
+      for (const c of normalizeCategoryList(catArray)) {
+        ensureCategoryRegistered(c);
+      }
+    }
+
+    function getAllAvailableCategories() {
+      const fromRecipes = recipes.flatMap((r) => normalizeCategoryList(r.categories, r.category));
+      const merged = [...DEFAULT_CATEGORIES, ...customCategories, ...fromRecipes];
+      const seen = new Set();
+      const unique = [];
+      for (const item of merged) {
+        const key = item.toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          unique.push(item);
+        }
+      }
+      return unique;
+    }
+
+    function renderFormCategoryChips() {
+      const container = document.getElementById('rec-category-chips');
+      if (!container) return;
+      const allCats = getAllAvailableCategories();
+      const selectedLower = new Set([...formSelectedCategories].map((c) => c.toLowerCase()));
+
+      for (const sel of formSelectedCategories) {
+        if (!allCats.some((c) => c.toLowerCase() === sel.toLowerCase())) {
+          allCats.push(sel);
+        }
+      }
+
+      container.innerHTML = allCats
+        .map((cat) => {
+          const isSelected = selectedLower.has(cat.toLowerCase());
+          return `<button type="button" class="filter-chip ${isSelected ? 'selected' : ''}" onclick="toggleFormCategoryChip('${cat.replace(/'/g, "\\'")}')">${cat}</button>`;
+        })
+        .join('');
+    }
+
+    function toggleFormCategoryChip(catName) {
+      const existingMatch = [...formSelectedCategories].find((c) => c.toLowerCase() === catName.toLowerCase());
+      if (existingMatch) {
+        if (formSelectedCategories.size > 1) {
+          formSelectedCategories.delete(existingMatch);
+        } else {
+          showToast('Keep at least one category selected');
+          return;
+        }
+      } else {
+        formSelectedCategories.add(catName);
+      }
+      renderFormCategoryChips();
+    }
+
+    function addCategoryFromRecipeForm() {
+      const input = document.getElementById('rec-new-category-input');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('Enter a category name');
+        return;
+      }
+      if (val.toLowerCase() === 'all') {
+        showToast('"All" is reserved');
+        return;
+      }
+      ensureCategoryRegistered(val);
+      const canonical = getAllAvailableCategories().find((c) => c.toLowerCase() === val.toLowerCase()) || val;
+      formSelectedCategories.add(canonical);
+      input.value = '';
+      renderFormCategoryChips();
+      showToast(`Added "${canonical}"`);
+    }
+
+    function openCategoryManager() {
+      document.getElementById('new-custom-category-input').value = '';
+      renderCustomCategoriesManagerList();
+      document.getElementById('category-manager-modal').classList.add('open');
+    }
+
+    function closeCategoryManager() {
+      document.getElementById('category-manager-modal').classList.remove('open');
+    }
+
+    function addCustomCategoryFromModal() {
+      const input = document.getElementById('new-custom-category-input');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('Enter a category name');
+        return;
+      }
+      if (val.toLowerCase() === 'all') {
+        showToast('"All" is reserved');
+        return;
+      }
+      const alreadyExists = getAllAvailableCategories().some((c) => c.toLowerCase() === val.toLowerCase());
+      if (alreadyExists) {
+        showToast('Category already exists');
+        return;
+      }
+      customCategories.push(val);
+      persistCustomCategories();
+      input.value = '';
+      showToast(`Added category "${val}"`);
+    }
+
+    function deleteCustomCategory(catName) {
+      customCategories = customCategories.filter((c) => c.toLowerCase() !== catName.toLowerCase());
+      if (activeCategory.toLowerCase() === catName.toLowerCase()) {
+        activeCategory = 'All';
+      }
+      persistCustomCategories();
+      renderRecipes();
+      showToast(`Removed "${catName}"`);
+    }
+
+    function renderCustomCategoriesManagerList() {
+      const container = document.getElementById('custom-categories-list');
+      if (!container) return;
+      if (!customCategories.length) {
+        container.innerHTML = `<p class="muted-note" style="margin:4px 0 0;">No custom categories saved yet. Add one above or add any category when saving a recipe.</p>`;
+        return;
+      }
+      container.innerHTML = customCategories
+        .map(
+          (cat) => `
+          <div class="custom-cat-row">
+            <strong>${cat}</strong>
+            <button type="button" class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="deleteCustomCategory('${cat.replace(/'/g, "\\'")}')">Remove</button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function splitQtyAndUnit(rawVal) {
+      const str = String(rawVal ?? '1').trim();
+      const match = str.match(/^(\d+(?:\.\d+)?)\s*(.*)$/);
+      if (match) {
+        return {
+          qtyNum: parseFloat(match[1]),
+          unit: (match[2] || '').trim()
+        };
+      }
+      return {
+        qtyNum: 1,
+        unit: str
+      };
+    }
+
+    function formatQuantityDisplay(item) {
+      const num = Number(item.qtyNum);
+      const unit = String(item.unit || '').trim();
+      const cleanNum = Number.isFinite(num) ? (Number.isInteger(num) ? String(num) : String(num)) : '1';
+      return unit ? `${cleanNum} ${unit}` : cleanNum;
+    }
+
+    function formatMealIngredient(ing) {
+      if (typeof ing === 'string') {
+        return ing.trim();
+      }
+      if (ing && typeof ing === 'object') {
+        const amount = String(ing.amount ?? ing.quantity ?? ing.qty ?? '').trim();
+        const item = String(ing.item ?? ing.name ?? ing.ingredient ?? '').trim();
+        if (amount && item) {
+          const itemLower = item.toLowerCase();
+          const amountLower = amount.toLowerCase();
+          if (itemLower.startsWith(amountLower + ' ')) return item;
+          return `${amount} ${item}`;
+        }
+        return item || amount;
+      }
+      return '';
+    }
+
+    function normalizePantryArray(raw) {
+      if (!Array.isArray(raw)) return [];
+      return raw
+        .map((entry) => {
+          if (typeof entry === 'string') {
+            return { name: entry.trim(), qtyNum: 1, unit: '', location: 'Pantry' };
+          }
+          if (entry && typeof entry === 'object') {
+            const name = String(entry.name || entry.item || entry.title || entry.ingredient || '').trim();
+            if (!name) return null;
+
+            const location = String(entry.location || entry.storage || entry.category || 'Pantry').trim() || 'Pantry';
+            const explicitUnit = String(entry.unit ?? entry.size ?? entry.unitSize ?? '').trim();
+            const rawQtyField = entry.qtyNum ?? entry.qty ?? entry.quantity ?? entry.amount ?? entry.count ?? 1;
+
+            if (explicitUnit) {
+              const parsedNum = parseFloat(String(rawQtyField));
+              return {
+                name,
+                qtyNum: Number.isFinite(parsedNum) ? parsedNum : 1,
+                unit: explicitUnit,
+                location
+              };
+            }
+
+            const split = splitQtyAndUnit(rawQtyField);
+            return {
+              name,
+              qtyNum: split.qtyNum,
+              unit: split.unit,
+              location
+            };
+          }
+          return null;
+        })
+        .filter(Boolean);
+    }
+
+    function parseDurationToMinutes(item) {
+      const direct = Number(
+        item.cookMinutes ?? item.cook_time ?? item.totalMinutes ?? item.timeMinutes ?? item.minutes ?? 0
+      );
+      if (direct > 0) return direct;
+
+      const hours = Number(item.cookHours ?? item.hours ?? 0) || 0;
+      const mins = Number(item.cookMins ?? item.mins ?? 0) || 0;
+      if (hours > 0 || mins > 0) return hours * 60 + mins;
+
+      const text = String(item.timeLabel || item.cookTimeText || item.time || '');
+      const hMatch = text.match(/(\d+)\s*(?:hr|hrs|hour|hours)/i);
+      const mMatch = text.match(/(\d+)\s*(?:min|mins|minute|minutes)/i);
+      return (hMatch ? Number(hMatch[1]) * 60 : 0) + (mMatch ? Number(mMatch[1]) : 0);
+    }
+
+    function formatDurationLabel(totalMins) {
+      const m = Number(totalMins) || 0;
+      if (m <= 0) return '';
+      if (m < 60) return `${m} ${m === 1 ? 'minute' : 'minutes'}`;
+      const hrs = Math.floor(m / 60);
+      const rem = m % 60;
+      const hrPart = `${hrs} ${hrs === 1 ? 'hour' : 'hours'}`;
+      if (rem === 0) return hrPart;
+      return `${hrPart} ${rem} ${rem === 1 ? 'minute' : 'minutes'}`;
+    }
+
+    function normalizeRecipeArray(raw) {
+      if (!Array.isArray(raw)) return [];
+      return raw
+        .map((item, index) => {
+          if (!item || typeof item !== 'object') return null;
+          const title = String(item.title || item.name || '').trim();
+          if (!title) return null;
+
+          const rawIng = item.ingredients || item.ingredientList || [];
+          const ingredients = Array.isArray(rawIng)
+            ? rawIng.map((x) => formatMealIngredient(x)).filter(Boolean)
+            : String(rawIng).split('\n').map((s) => s.trim()).filter(Boolean);
+
+          const rawSteps = item.instructions || item.steps || item.directions || '';
+          let instructions = '';
+          if (Array.isArray(rawSteps)) {
+            instructions = rawSteps.map((s) => String(s).trim()).filter(Boolean).join('\n');
+          } else {
+            instructions = String(rawSteps)
+              .replace(/\.,\s*/g, '.\n')
+              .replace(/\r\n/g, '\n')
+              .trim();
+          }
+
+          const rawServings = String(item.servings ?? item.yield ?? '').trim();
+          const notes = String(item.notes ?? item.note ?? '').trim();
+          const categories = normalizeCategoryList(item.categories ?? item.categoryList, item.category || 'Dinner');
+
+          let photos = [];
+          if (Array.isArray(item.photos)) {
+            photos = item.photos.map((p) => String(p || '').trim()).filter(Boolean);
+          } else if (item.hasPhoto && item.id) {
+            photos = [String(item.id)];
+          }
+
+          return {
+            id: String(item.id || `rec_${Date.now()}_${index}`),
+            title,
+            categories,
+            category: categories[0] || 'Dinner',
+            method: String(item.method || (item.isPressureCooker ? 'Pressure Cooker' : '')).trim(),
+            servings: rawServings,
+            notes,
+            cookMinutes: parseDurationToMinutes(item),
+            isPressureCooker: Boolean(item.isPressureCooker ?? item.pressureCooker ?? false),
+            ingredients,
+            instructions,
+            photos
+          };
+        })
+        .filter(Boolean);
+    }
+
+    function loadInitialRecipes() {
+      const keys = [STORAGE_RECIPES, 'kitchen_manager_recipes', 'recipes'];
+      for (const k of keys) {
+        try {
+          const val = localStorage.getItem(k);
+          if (val) {
+            const parsed = JSON.parse(val);
+            const normalized = normalizeRecipeArray(Array.isArray(parsed) ? parsed : parsed?.recipes);
+            if (normalized.length) return normalized;
+          }
+        } catch {}
+      }
+      return [];
+    }
+
+    function loadInitialPantry() {
+      const keys = [STORAGE_PANTRY, 'km_inventory_v1', 'kitchen_manager_inventory', 'inventory', 'pantry'];
+      for (const k of keys) {
+        try {
+          const val = localStorage.getItem(k);
+          if (val) {
+            const parsed = JSON.parse(val);
+            const candidate = Array.isArray(parsed)
+              ? parsed
+              : parsed?.pantry || parsed?.inventory || parsed?.items || [];
+            const normalized = normalizePantryArray(candidate);
+            if (normalized.length) return normalized;
+          }
+        } catch {}
+      }
+      return [];
+    }
+
+    function loadInitialHistory() {
+      try {
+        const val = localStorage.getItem(STORAGE_HISTORY);
+        const parsed = val ? JSON.parse(val) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function addHistoryEntry(summary, detail = '') {
+      historyLog.unshift({
+        id: `hist_${Date.now()}`,
+        summary,
+        detail,
+        timestamp: new Date().toLocaleString()
+      });
+      if (historyLog.length > 100) historyLog = historyLog.slice(0, 100);
+      localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyLog));
+      renderHistory();
+    }
+
+    function clearHistory() {
+      historyLog = [];
+      localStorage.setItem(STORAGE_HISTORY, '[]');
+      renderHistory();
+      showToast('History cleared');
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('history-list');
+      if (!container) return;
+      if (!historyLog.length) {
+        container.innerHTML = `<p class="muted-note" style="margin:6px 0 0;">No cooking or inventory history yet.</p>`;
+        return;
+      }
+      container.innerHTML = historyLog
+        .map(
+          (h) => `
+          <div class="history-item">
+            <div>
+              <strong>${h.summary}</strong>
+              ${h.detail ? `<span>${h.detail} &bull; </span>` : ''}<span>${h.timestamp}</span>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function setNavClearance(px) {
+      const val = Number(px) || 0;
+      document.documentElement.style.setProperty('--nav-clearance', `${val}px`);
+      const label = document.getElementById('nav-clearance-label');
+      const slider = document.getElementById('nav-clearance-slider');
+      if (label) label.textContent = `${val}px`;
+      if (slider) slider.value = val;
+      localStorage.setItem(STORAGE_CLEARANCE, String(val));
+    }
+
+    function initIndexedDB() {
+      return new Promise((resolve) => {
+        const req = indexedDB.open('KitchenManagerPhotosDB', 1);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains('photos')) {
+            database.createObjectStore('photos');
+          }
+        };
+        req.onsuccess = (e) => {
+          db = e.target.result;
+          resolve(db);
+        };
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    function savePhotoToDB(id, dataUrl) {
+      return new Promise((resolve) => {
+        if (!db) return resolve(false);
+        const tx = db.transaction('photos', 'readwrite');
+        tx.objectStore('photos').put(dataUrl, id);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    }
+
+    function getPhotoFromDB(id) {
+      return new Promise((resolve) => {
+        if (!db) return resolve(null);
+        const tx = db.transaction('photos', 'readonly');
+        const req = tx.objectStore('photos').get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    function deletePhotoFromDB(id) {
+      if (!db || !id) return;
+      const tx = db.transaction('photos', 'readwrite');
+      tx.objectStore('photos').delete(id);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem(STORAGE_THEME, isDark ? 'dark' : 'light');
+    }
+
+    if (localStorage.getItem(STORAGE_THEME) === 'dark') {
+      document.body.classList.add('dark');
+    }
+
+    function switchView(viewName, btn) {
+      document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+      document.getElementById(`view-${viewName}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    // --- iOS Web App / PWA & Persistent Storage Helpers ---
+    function generateAppIconDataUrl() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 180;
+      canvas.height = 180;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return '';
+      ctx.fillStyle = '#2563eb';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, 180, 180, 38);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 72px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('KM', 90, 94);
+      return canvas.toDataURL('image/png');
+    }
+
+    function setupIosWebAppSupport() {
+      const iconUrl = generateAppIconDataUrl();
+      if (iconUrl) {
+        const appleIcon = document.createElement('link');
+        appleIcon.rel = 'apple-touch-icon';
+        appleIcon.href = iconUrl;
+        document.head.appendChild(appleIcon);
+      }
+
+      try {
+        const manifestObj = {
+          name: 'Kitchen Manager',
+          short_name: 'Kitchen Manager',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#f4f7f8',
+          theme_color: '#2563eb',
+          icons: iconUrl
+            ? [{ src: iconUrl, sizes: '180x180', type: 'image/png' }]
+            : []
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(manifestLink);
+      } catch {}
+
+      const ua = navigator.userAgent || '';
+      const isIosDevice = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIosDevice) {
+        document.getElementById('ios-home-guide-card')?.classList.add('visible');
+      }
+    }
+
+    async function requestPersistentBrowserStorage() {
+      const statusEl = document.getElementById('storage-persist-status');
+      if (!navigator.storage || !navigator.storage.persist) {
+        if (statusEl) statusEl.textContent = 'Local browser storage';
+        return;
+      }
+
+      try {
+        const alreadyPersisted = await navigator.storage.persisted();
+        if (alreadyPersisted) {
+          if (statusEl) statusEl.textContent = 'Persistent storage active';
+          return;
+        }
+        const granted = await navigator.storage.persist();
+        if (statusEl) {
+          statusEl.textContent = granted
+            ? 'Persistent storage active'
+            : 'Best-effort browser storage (export .JSON regularly)';
+        }
+      } catch {
+        if (statusEl) statusEl.textContent = 'Local browser storage';
+      }
+    }
+
+    // --- Gemini API Key Check & Walkthrough ---
+    function getSavedApiKey() {
+      return (localStorage.getItem(API_KEY_STORAGE) || '').trim();
+    }
+
+    function updateApiKeyBadges(isWorking, labelText) {
+      const headerBtn = document.getElementById('header-key-btn');
+      const settingsStatus = document.getElementById('settings-key-status');
+      if (isWorking) {
+        headerBtn.classList.remove('warn');
+        headerBtn.textContent = 'AI: Ready';
+        if (settingsStatus) {
+          settingsStatus.style.color = 'var(--success)';
+          settingsStatus.textContent = labelText || 'Connected & Verified';
+        }
+      } else {
+        headerBtn.classList.add('warn');
+        headerBtn.textContent = 'Set API Key';
+        if (settingsStatus) {
+          settingsStatus.style.color = 'var(--danger)';
+          settingsStatus.textContent = labelText || 'No working key saved';
+        }
+      }
+    }
+
+    function openApiKeyWalkthrough(reasonMessage) {
+      const modal = document.getElementById('api-key-modal');
+      const reasonEl = document.getElementById('km-modal-reason');
+      const inputEl = document.getElementById('km-api-key-input');
+      const statusEl = document.getElementById('km-key-status');
+
+      if (reasonMessage) reasonEl.textContent = reasonMessage;
+      inputEl.value = getSavedApiKey();
+      statusEl.textContent = '';
+      statusEl.className = 'status-msg';
+      modal.classList.add('open');
+    }
+
+    function closeApiKeyWalkthrough() {
+      document.getElementById('api-key-modal').classList.remove('open');
+    }
+
+    async function verifyGeminiApiKey(candidateKey) {
+      const key = (candidateKey || '').trim();
+      if (!key || (!key.startsWith('AIza') && !key.startsWith('AQ.'))) {
+        return { ok: false, reason: 'Please enter a valid Gemini API key (starts with AIza or AQ.).' };
+      }
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`,
+          { method: 'GET' }
+        );
+
+        if (res.ok) {
+          return { ok: true };
+        }
+
+        const errData = await res.json().catch(() => ({}));
+        const apiMsg = errData?.error?.message || '';
+
+        if (res.status === 400 || res.status === 403) {
+          return {
+            ok: false,
+            reason: apiMsg || 'Key rejected. In Google AI Studio, check that the key is active with Application Restrictions set to None.'
+          };
+        }
+
+        return { ok: false, reason: `Gemini API HTTP ${res.status}: ${apiMsg || 'Check your key.'}` };
+      } catch (err) {
+        if (!navigator.onLine) {
+          return { ok: true, offline: true };
+        }
+        return { ok: false, reason: 'Network error reaching Google AI Studio. Check internet access.' };
+      }
+    }
+
+    async function ensureWorkingApiKey(options = { promptIfMissing: true }) {
+      const existing = getSavedApiKey();
+      if (!existing) {
+        updateApiKeyBadges(false, 'Missing API key');
+        if (options.promptIfMissing) {
+          openApiKeyWalkthrough('No Gemini API key is saved yet. Follow these 3 quick steps to enable Meal AI:');
+        }
+        return null;
+      }
+
+      const check = await verifyGeminiApiKey(existing);
+      if (!check.ok) {
+        updateApiKeyBadges(false, 'Invalid or expired key');
+        if (options.promptIfMissing) {
+          openApiKeyWalkthrough(check.reason);
+        }
+        return null;
+      }
+
+      updateApiKeyBadges(true, check.offline ? 'Saved (Offline mode)' : 'Connected & Verified');
+      return existing;
+    }
+
+    async function handleSaveApiKey() {
+      const inputEl = document.getElementById('km-api-key-input');
+      const statusEl = document.getElementById('km-key-status');
+      const saveBtn = document.getElementById('km-key-save');
+      const candidate = inputEl.value.trim();
+
+      saveBtn.disabled = true;
+      statusEl.className = 'status-msg';
+      statusEl.textContent = 'Testing key with Gemini API...';
+
+      const result = await verifyGeminiApiKey(candidate);
+      saveBtn.disabled = false;
+
+      if (result.ok) {
+        localStorage.setItem(API_KEY_STORAGE, candidate);
+        updateApiKeyBadges(true, 'Connected & Verified');
+        statusEl.className = 'status-msg ok';
+        statusEl.textContent = 'Key verified and saved!';
+        setTimeout(closeApiKeyWalkthrough, 600);
+      } else {
+        updateApiKeyBadges(false, 'Invalid key');
+        statusEl.className = 'status-msg error';
+        statusEl.textContent = result.reason;
+      }
+    }
+
+    async function callGeminiGenerate(parts) {
+      const apiKey = await ensureWorkingApiKey({ promptIfMissing: true });
+      if (!apiKey) return null;
+
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts }]
+          })
+        }
+      );
+
+      if (response.status === 400 || response.status === 403) {
+        updateApiKeyBadges(false, 'Key rejected by API');
+        openApiKeyWalkthrough('Your saved Gemini API key stopped working. Please paste a working key below:');
+        return null;
+      }
+
+      if (!response.ok) {
+        throw new Error(`Gemini HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    }
+
+    function parseJsonBlock(rawText) {
+      const cleaned = rawText.replace(/```json|```/gi, '').trim();
+      return JSON.parse(cleaned);
+    }
+
+    // --- Meal AI Multi-Select Generator ---
+    function renderMealFilterChips() {
+      const renderGroup = (containerId, items, targetSet) => {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = items
+          .map((label) => {
+            const active = targetSet.has(label) ? 'selected' : '';
+            return `<button type="button" class="filter-chip ${active}" onclick="toggleMealFilter('${containerId}', '${label.replace(/'/g, "\\'")}')">${label}</button>`;
+          })
+          .join('');
+      };
+
+      renderGroup('meal-type-chips', MEAL_TYPES, selectedMealTypes);
+      renderGroup('cook-method-chips', COOK_METHODS, selectedCookMethods);
+      renderGroup('time-bracket-chips', TIME_BRACKETS, selectedTimeBrackets);
+    }
+
+    function toggleMealFilter(groupId, value) {
+      const targetSet =
+        groupId === 'meal-type-chips'
+          ? selectedMealTypes
+          : groupId === 'cook-method-chips'
+          ? selectedCookMethods
+          : selectedTimeBrackets;
+
+      if (targetSet.has(value)) {
+        targetSet.delete(value);
+      } else {
+        targetSet.add(value);
+      }
+      renderMealFilterChips();
+    }
+
+    function resetMealFilters() {
+      selectedMealTypes.clear();
+      selectedCookMethods.clear();
+      selectedTimeBrackets.clear();
+      document.getElementById('only-use-inventory').checked = true;
+      document.getElementById('meal-ai-prompt').value = '';
+      lastMealSuggestions = [];
+      document.getElementById('meal-ai-results').innerHTML = '';
+      renderMealFilterChips();
+      showToast('Meal filters reset');
+    }
+
+    async function generateMealSuggestions() {
+      const customNote = document.getElementById('meal-ai-prompt').value.trim();
+      const onlyUseInventory = document.getElementById('only-use-inventory').checked;
+      const btn = document.getElementById('btn-generate-meals');
+      btn.disabled = true;
+      btn.textContent = 'Generating Meals...';
+
+      try {
+        const savedRecipeTitles = recipes.map((r) => {
+          const cats = normalizeCategoryList(r.categories, r.category).join(', ');
+          return `${r.title} (${cats})`;
+        });
+        const prompt = `You are a practical home-cooking Meal AI Chef & Planner. Suggest 3 concrete meal ideas matching the filters and inventory.
+- CRITICAL: Every single entry in "ingredients" and "shoppingList" MUST include an explicit numeric quantity and unit (for example: {"amount":"1.5 lbs","item":"boneless skinless chicken breast"}, {"amount":"2 cups","item":"cooked jasmine rice"}, {"amount":"1 tbsp","item":"olive oil"}, {"amount":"3 10-oz cans","item":"cream of chicken soup"}). Never output an ingredient without an explicit measurement/quantity.
+- For any pressure-cooked / Instant Pot meal, add +15 minutes pressurization buffer to total time and state the breakdown clearly.
+- When onlyUseInventory is true, build meals strictly from items in Current Inventory (plus basic pantry staples like salt, pepper, and water if needed), and do not exceed the available quantities in Current Inventory. When onlyUseInventory is false, suggest great meals and list any extra ingredients needed (with exact quantities and units) in shoppingList.
+Respond ONLY with a JSON array of objects:
+[{"title":"...","categories":["..."],"method":"...","cookMinutes":25,"servings":"4","isPressureCooker":false,"notes":"","ingredients":[{"amount":"1.5 lbs","item":"..."}],"shoppingList":[{"amount":"1 cup","item":"..."}],"instructions":["Step 1...","Step 2..."]}]
+
+Meal Types: ${[...selectedMealTypes].join(', ') || 'Any'}
+Cooking Methods: ${[...selectedCookMethods].join(', ') || 'Any'}
+Total Time Brackets: ${[...selectedTimeBrackets].join(', ') || 'Any'}
+Only Use What I Already Have: ${onlyUseInventory}
+Additional Notes / Requests: ${customNote || 'None'}
+Current Inventory: ${JSON.stringify(pantry)}
+Saved Recipes: ${JSON.stringify(savedRecipeTitles)}`;
+
+        const reply = await callGeminiGenerate([{ text: prompt }]);
+        if (!reply) return;
+
+        const suggestions = parseJsonBlock(reply);
+        if (Array.isArray(suggestions)) {
+          lastMealSuggestions = suggestions.map((meal) => ({
+            ...meal,
+            ingredients: Array.isArray(meal.ingredients)
+              ? meal.ingredients.map((ing) => formatMealIngredient(ing)).filter(Boolean)
+              : [],
+            shoppingList: Array.isArray(meal.shoppingList)
+              ? meal.shoppingList.map((ing) => formatMealIngredient(ing)).filter(Boolean)
+              : []
+          }));
+          renderMealSuggestions();
+        }
+      } catch (err) {
+        showToast('Could not generate meal ideas');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Suggest Meals from My Kitchen';
+      }
+    }
+
+    function renderMealSuggestions() {
+      const container = document.getElementById('meal-ai-results');
+      if (!lastMealSuggestions.length) {
+        container.innerHTML = '';
+        return;
+      }
+
+      container.innerHTML = lastMealSuggestions
+        .map((meal, idx) => {
+          const baseMins = Number(meal.cookMinutes) || 0;
+          const totalMins = meal.isPressureCooker ? baseMins + 15 : baseMins;
+          const timeLabel = meal.isPressureCooker
+            ? `${formatDurationLabel(totalMins)} (${baseMins}m cook + 15m pressurize)`
+            : formatDurationLabel(totalMins);
+
+          const stepsText = Array.isArray(meal.instructions)
+            ? meal.instructions.join('\n')
+            : String(meal.instructions || '');
+
+          const formattedIngredients = Array.isArray(meal.ingredients)
+            ? meal.ingredients.map((ing) => formatMealIngredient(ing)).filter(Boolean)
+            : [];
+
+          const extraNeeded = Array.isArray(meal.shoppingList)
+            ? meal.shoppingList.map((ing) => formatMealIngredient(ing)).filter(Boolean)
+            : [];
+
+          const cats = normalizeCategoryList(meal.categories, meal.category || 'Meal AI');
+
+          return `
+            <div class="meal-suggestion-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                <h4 style="margin:0;font-size:1.06rem;">${meal.title}</h4>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  ${cats.map((c) => `<span class="chip chip-purple">${c}</span>`).join('')}
+                </div>
+              </div>
+              <div class="chip-wrap" style="margin-bottom:8px;">
+                ${meal.method ? `<span class="chip chip-blue">${meal.method}</span>` : ''}
+                ${timeLabel ? `<span class="chip chip-blue">${timeLabel}</span>` : ''}
+                ${meal.servings ? `<span class="chip chip-neutral">${meal.servings}</span>` : ''}
+              </div>
+              ${
+                formattedIngredients.length
+                  ? `<p style="margin:0 0 6px;font-size:0.88rem;"><strong>Ingredients:</strong> ${formattedIngredients.join(', ')}</p>`
+                  : ''
+              }
+              ${
+                extraNeeded.length
+                  ? `<p style="margin:0 0 8px;font-size:0.86rem;color:#b45309;"><strong>Shopping List Needed:</strong> ${extraNeeded.join(', ')}</p>`
+                  : ''
+              }
+              ${formatStepsList(stepsText)}
+              <button type="button" class="btn btn-blue btn-sm" onclick="saveMealSuggestionToRecipes(${idx})">Save to My Recipes</button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function saveMealSuggestionToRecipes(index) {
+      const meal = lastMealSuggestions[index];
+      if (!meal) return;
+      const stepsText = Array.isArray(meal.instructions)
+        ? meal.instructions.join('\n')
+        : String(meal.instructions || '');
+
+      const formattedIngredients = Array.isArray(meal.ingredients)
+        ? meal.ingredients.map((ing) => formatMealIngredient(ing)).filter(Boolean)
+        : [];
+
+      const extraNeeded = Array.isArray(meal.shoppingList)
+        ? meal.shoppingList.map((ing) => formatMealIngredient(ing)).filter(Boolean)
+        : [];
+      const combinedNotes = [
+        meal.notes || '',
+        extraNeeded.length ? `Extra needed: ${extraNeeded.join(', ')}` : ''
+      ]
+        .filter(Boolean)
+        .join(' | ');
+
+      const cats = normalizeCategoryList(meal.categories, meal.category || 'Meal AI');
+
+      const newRecipe = {
+        id: `rec_${Date.now()}`,
+        title: meal.title || 'AI Meal Idea',
+        categories: cats,
+        category: cats[0] || 'Meal AI',
+        method: meal.method || (meal.isPressureCooker ? 'Pressure Cooker' : ''),
+        servings: String(meal.servings || ''),
+        notes: combinedNotes,
+        cookMinutes: Number(meal.cookMinutes) || 0,
+        isPressureCooker: Boolean(meal.isPressureCooker),
+        ingredients: formattedIngredients,
+        instructions: stepsText,
+        photos: []
+      };
+      recipes.unshift(newRecipe);
+      ensureCategoriesRegistered(cats);
+      persistRecipes();
+      addHistoryEntry('Saved Meal AI Suggestion', newRecipe.title);
+      showToast(`Saved "${newRecipe.title}" to My Recipes`);
+    }
+
+    // --- Inventory Management ---
+    function setInventoryMode(mode) {
+      inventoryAiMode = mode;
+      const addBtn = document.getElementById('mode-add-btn');
+      const remBtn = document.getElementById('mode-remove-btn');
+      const ta = document.getElementById('ai-pantry-input');
+      if (mode === 'add') {
+        addBtn.className = 'mode-btn active-add';
+        remBtn.className = 'mode-btn';
+        ta.placeholder = 'e.g., I have 3 ten ounce cans of cream of chicken soup, 2 lbs of ground beef, and a dozen eggs...';
+      } else {
+        addBtn.className = 'mode-btn';
+        remBtn.className = 'mode-btn active-remove';
+        ta.placeholder = 'e.g., Used 2 cans of cream of chicken soup and 1 lb of ground beef...';
+      }
+    }
+
+    function toggleManualEntryBox() {
+      const box = document.getElementById('manual-entry-box');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function saveManualInventoryItem() {
+      const name = document.getElementById('man-item-name').value.trim();
+      const qtyNum = parseFloat(document.getElementById('man-item-qty').value) || 1;
+      const unit = document.getElementById('man-item-unit').value.trim();
+      const location = document.getElementById('man-item-loc').value || 'Pantry';
+
+      if (!name) {
+        showToast('Enter an item name');
+        return;
+      }
+
+      pantry.unshift({ name, qtyNum, unit, location });
+      document.getElementById('man-item-name').value = '';
+      document.getElementById('man-item-qty').value = '';
+      document.getElementById('man-item-unit').value = '';
+      persistPantry();
+      addHistoryEntry('Added Inventory Item', `${name} (${formatQuantityDisplay({ qtyNum, unit })}) in ${location}`);
+      showToast('Item added');
+    }
+
+    function renderLocationPills() {
+      const container = document.getElementById('location-pills');
+      const extraLocs = pantry
+        .map((i) => i.location)
+        .filter((l) => l && !STORAGE_LOCATIONS.includes(l));
+      const allLocs = [...STORAGE_LOCATIONS, ...new Set(extraLocs)];
+
+      container.innerHTML = allLocs
+        .map(
+          (loc) =>
+            `<button type="button" class="pill ${activeLocationFilter === loc ? 'active' : ''}" onclick="selectLocationFilter('${loc.replace(/'/g, "\\'")}')">${loc}</button>`
+        )
+        .join('');
+    }
+
+    function selectLocationFilter(loc) {
+      activeLocationFilter = loc;
+      renderLocationPills();
+      renderPantry();
+    }
+
+    function persistPantry() {
+      localStorage.setItem(STORAGE_PANTRY, JSON.stringify(pantry));
+      renderLocationPills();
+      renderPantry();
+    }
+
+    function stepItemQty(realIndex, delta) {
+      const item = pantry[realIndex];
+      if (!item) return;
+      const step = Number.isInteger(item.qtyNum) ? 1 : 0.5;
+      const next = Math.round((Number(item.qtyNum || 0) + delta * step) * 100) / 100;
+      if (next <= 0) {
+        const removedName = item.name;
+        pantry.splice(realIndex, 1);
+        persistPantry();
+        addHistoryEntry('Depleted Inventory Item', removedName);
+        showToast(`Removed ${removedName}`);
+        return;
+      }
+      item.qtyNum = next;
+      persistPantry();
+    }
+
+    function openItemEditModal(realIndex) {
+      const item = pantry[realIndex];
+      if (!item) return;
+      document.getElementById('edit-inv-index').value = String(realIndex);
+      document.getElementById('edit-inv-name').value = item.name || '';
+      document.getElementById('edit-inv-qty').value = item.qtyNum ?? 1;
+      document.getElementById('edit-inv-unit').value = item.unit || '';
+      const locSelect = document.getElementById('edit-inv-location');
+      if (![...locSelect.options].some((o) => o.value === item.location)) {
+        const opt = document.createElement('option');
+        opt.value = item.location;
+        opt.textContent = item.location;
+        locSelect.appendChild(opt);
+      }
+      locSelect.value = item.location || 'Pantry';
+      document.getElementById('item-edit-modal').classList.add('open');
+    }
+
+    function closeItemEditModal() {
+      document.getElementById('item-edit-modal').classList.remove('open');
+    }
+
+    function saveItemFromModal() {
+      const idx = Number(document.getElementById('edit-inv-index').value);
+      const item = pantry[idx];
+      if (!item) return;
+
+      const name = document.getElementById('edit-inv-name').value.trim();
+      const qtyNum = parseFloat(document.getElementById('edit-inv-qty').value);
+      const unit = document.getElementById('edit-inv-unit').value.trim();
+      const location = document.getElementById('edit-inv-location').value || 'Pantry';
+
+      if (!name) {
+        showToast('Item name cannot be empty');
+        return;
+      }
+
+      item.name = name;
+      item.qtyNum = Number.isFinite(qtyNum) && qtyNum >= 0 ? qtyNum : item.qtyNum;
+      item.unit = unit;
+      item.location = location;
+
+      persistPantry();
+      closeItemEditModal();
+      showToast('Item updated');
+    }
+
+    function deleteItemFromModal() {
+      const idx = Number(document.getElementById('edit-inv-index').value);
+      const item = pantry[idx];
+      if (!item) return;
+      pantry.splice(idx, 1);
+      persistPantry();
+      closeItemEditModal();
+      addHistoryEntry('Deleted Inventory Item', item.name);
+      showToast('Item deleted');
+    }
+
+    function renderPantry() {
+      const list = document.getElementById('pantry-list');
+      const countLabel = document.getElementById('pantry-count-label');
+      const searchVal = (document.getElementById('inventory-search').value || '').toLowerCase().trim();
+
+      const indexed = pantry.map((item, realIndex) => ({ item, realIndex }));
+      const filtered = indexed.filter(({ item }) => {
+        const matchesLoc = activeLocationFilter === 'All' || item.location === activeLocationFilter;
+        const matchesSearch =
+          !searchVal ||
+          item.name.toLowerCase().includes(searchVal) ||
+          (item.location || '').toLowerCase().includes(searchVal) ||
+          (item.unit || '').toLowerCase().includes(searchVal);
+        return matchesLoc && matchesSearch;
+      });
+
+      countLabel.textContent = `${filtered.length} items shown (${pantry.length} total)`;
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card"><p class="muted-note" style="margin:0;">No matching inventory items.</p></div>`;
+        return;
+      }
+
+      list.innerHTML = filtered
+        .map(
+          ({ item, realIndex }) => `
+          <div class="inv-card">
+            <div class="inv-card-left" onclick="openItemEditModal(${realIndex})">
+              <h3 class="inv-item-title">${item.name}</h3>
+              <div class="inv-meta-row">
+                <span class="loc-tag">${item.location || 'Pantry'}</span>
+                <span class="tap-edit-hint">Tap to edit</span>
+              </div>
+            </div>
+            <div class="stepper-group">
+              <button type="button" class="step-btn" onclick="stepItemQty(${realIndex}, -1)" aria-label="Decrease ${item.name}">&minus;</button>
+              <span class="qty-chip">${formatQuantityDisplay(item)}</span>
+              <button type="button" class="step-btn" onclick="stepItemQty(${realIndex}, 1)" aria-label="Increase ${item.name}">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    async function consolidatePantryWithAI() {
+      const note = document.getElementById('ai-pantry-input').value.trim();
+      if (!note) {
+        showToast('Enter what you bought or used');
+        return;
+      }
+
+      const btn = document.getElementById('btn-ai-pantry');
+      btn.disabled = true;
+      btn.textContent = 'Processing with AI...';
+
+      try {
+        const modeInstruction =
+          inventoryAiMode === 'add'
+            ? 'The user is ADDING/CONSOLIDATING items into stock.'
+            : 'The user is USING/REMOVING items from stock.';
+
+        const prompt = `Consolidate this kitchen inventory update. ${modeInstruction} Merge matching items when units align, assign a storage location (Fridge, Freezer, Pantry, or Spices), and remove items that reach 0.
+Respond ONLY with a JSON array of objects:
+[{"name":"...","qtyNum":2,"unit":"lb bags","location":"Pantry"}]
+
+Current Inventory: ${JSON.stringify(pantry)}
+User Update: ${note}`;
+
+        const reply = await callGeminiGenerate([{ text: prompt }]);
+        if (reply) {
+          const updated = parseJsonBlock(reply);
+          if (Array.isArray(updated)) {
+            pantry = normalizePantryArray(updated);
+            persistPantry();
+            addHistoryEntry('AI Inventory Update', note);
+            document.getElementById('ai-pantry-input').value = '';
+            showToast('Inventory updated!');
+          }
+        }
+      } catch (err) {
+        showToast('Could not update inventory');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Process with AI';
+      }
+    }
+
+    // --- Recipes Management (Multiple Categories + Multiple Photos + Scaling) ---
+    function persistRecipes() {
+      localStorage.setItem(STORAGE_RECIPES, JSON.stringify(recipes));
+      renderCategoryPills();
+      renderFormCategoryChips();
+      renderRecipes();
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      const recipeCats = recipes.flatMap((r) => normalizeCategoryList(r.categories, r.category));
+      const rawCats = ['All', ...recipeCats, ...customCategories];
+      const seen = new Set();
+      const cats = [];
+      for (const c of rawCats) {
+        const key = c.toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          cats.push(c);
+        }
+      }
+      container.innerHTML = cats
+        .map(
+          (c) =>
+            `<button type="button" class="pill ${activeCategory.toLowerCase() === c.toLowerCase() ? 'active' : ''}" onclick="selectCategory('${c.replace(/'/g, "\\'")}')">${c}</button>`
+        )
+        .join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      renderRecipes();
+    }
+
+    function getTotalMinutes(recipe) {
+      const base = Number(recipe.cookMinutes) || 0;
+      return recipe.isPressureCooker ? base + 15 : base;
+    }
+
+    function formatStepsList(instructionsText) {
+      if (!instructionsText) return '<p class="muted-note">No instructions added.</p>';
+      const lines = String(instructionsText)
+        .split(/\n+/)
+        .map((line) => line.replace(/^\s*(\d+[\.\)]\s*|[-*•]\s*)/, '').trim())
+        .filter(Boolean);
+
+      if (!lines.length) return '<p class="muted-note">No instructions added.</p>';
+      return `<ol style="padding-left:20px;margin:0 0 14px;line-height:1.5;">${lines
+        .map((step) => `<li style="margin-bottom:8px;">${step}</li>`)
+        .join('')}</ol>`;
+    }
+
+    function toggleRecipeSelection(id, checked) {
+      if (checked) {
+        selectedRecipeIds.add(id);
+      } else {
+        selectedRecipeIds.delete(id);
+      }
+      updateCookSelectedButton();
+    }
+
+    function updateCookSelectedButton() {
+      const btn = document.getElementById('btn-cook-selected');
+      if (!btn) return;
+      if (selectedRecipeIds.size > 0) {
+        btn.style.display = 'inline-flex';
+        btn.textContent = `Cook (${selectedRecipeIds.size})`;
+      } else {
+        btn.style.display = 'none';
+      }
+    }
+
+    async function cookSelectedRecipes() {
+      const ids = [...selectedRecipeIds];
+      for (const id of ids) {
+        await cookRecipe(id);
+      }
+      selectedRecipeIds.clear();
+      updateCookSelectedButton();
+      renderRecipes();
+    }
+
+    async function renderRecipes() {
+      const list = document.getElementById('recipe-list');
+      const query = (document.getElementById('recipe-search').value || '').toLowerCase().trim();
+
+      const filtered = recipes.filter((r) => {
+        const cats = normalizeCategoryList(r.categories, r.category);
+        const matchesCat =
+          activeCategory === 'All' || cats.some((c) => c.toLowerCase() === activeCategory.toLowerCase());
+        const haystack = `${r.title} ${cats.join(' ')} ${r.method || ''} ${r.notes || ''} ${(r.ingredients || []).join(' ')}`.toLowerCase();
+        return matchesCat && (!query || haystack.includes(query));
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card"><p class="muted-note" style="margin:0;">No recipes found. Tap <strong>+ Add Recipe</strong>, scan a recipe photo above, or use <strong>Meal AI</strong> to create one.</p></div>`;
+        return;
+      }
+
+      list.innerHTML = filtered
+        .map((r) => {
+          const cats = normalizeCategoryList(r.categories, r.category);
+          const photos = Array.isArray(r.photos) ? r.photos.filter(Boolean) : [];
+          const firstPhotoId = photos[0] || '';
+          const totalMins = getTotalMinutes(r);
+          const timeText = formatDurationLabel(totalMins);
+          const ingCount = (r.ingredients || []).length;
+          const isChecked = selectedRecipeIds.has(r.id) ? 'checked' : '';
+          const scaleVal = getRecipeScaleDisplay(r.id);
+
+          const badges = [
+            ...cats.map((c) => `<span class="chip chip-purple">${c}</span>`),
+            r.method ? `<span class="chip chip-blue">${r.method}</span>` : '',
+            timeText ? `<span class="chip chip-blue">${timeText}</span>` : '',
+            r.servings ? `<span class="chip chip-blue">${r.servings}</span>` : '',
+            ingCount > 0 ? `<span class="chip chip-neutral">${ingCount} ingredients</span>` : '',
+            photos.length > 0 ? `<span class="chip chip-neutral">${photos.length} ${photos.length === 1 ? 'photo' : 'photos'}</span>` : '',
+            r.notes ? `<span class="chip chip-notes">Has Notes</span>` : ''
+          ]
+            .filter(Boolean)
+            .join('');
+
+          return `
+            <article class="recipe-card">
+              ${firstPhotoId ? `<img id="cover-${r.id}" class="recipe-cover" alt="${r.title}" />` : ''}
+              <div class="recipe-body">
+                <div class="recipe-top-row">
+                  <input type="checkbox" class="recipe-check" ${isChecked} onchange="toggleRecipeSelection('${r.id}', this.checked)" aria-label="Select ${r.title}" />
+                  <h3 class="recipe-title">${r.title}</h3>
+                </div>
+                <div class="chip-wrap">${badges}</div>
+                <div class="recipe-scale-bar">
+                  <label class="recipe-scale-label" for="scale-${r.id}">Batch Scale</label>
+                  <div class="recipe-scale-controls">
+                    <input
+                      type="text"
+                      id="scale-${r.id}"
+                      data-scale-input="${r.id}"
+                      class="recipe-scale-input"
+                      inputmode="decimal"
+                      value="${scaleVal}"
+                      aria-label="Batch scale for ${r.title}"
+                      oninput="handleRecipeScaleInput('${r.id}', this.value)"
+                      onblur="handleRecipeScaleBlur('${r.id}')"
+                    />
+                    <span class="recipe-scale-suffix">&times;</span>
+                  </div>
+                </div>
+                <div class="recipe-card-actions">
+                  <button type="button" class="action-tile-btn" onclick="viewRecipe('${r.id}')">View</button>
+                  <button type="button" class="action-tile-btn" onclick="openRecipeForm('${r.id}')">Edit</button>
+                  <button type="button" class="action-tile-btn" onclick="shareRecipe('${r.id}')">Share</button>
+                  <button type="button" class="action-tile-btn danger-text" onclick="deleteRecipe('${r.id}')">Delete</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      for (const r of filtered) {
+        const photos = Array.isArray(r.photos) ? r.photos.filter(Boolean) : [];
+        if (photos[0]) {
+          const imgEl = document.getElementById(`cover-${r.id}`);
+          if (imgEl) {
+            const url = await getPhotoFromDB(photos[0]);
+            if (url) imgEl.src = url;
+          }
+        }
+      }
+    }
+
+    async function renderFormExistingPhotos() {
+      const container = document.getElementById('rec-existing-photos');
+      if (!container) return;
+      if (!formExistingPhotoIds.length) {
+        container.innerHTML = '';
+        return;
+      }
+
+      const items = await Promise.all(
+        formExistingPhotoIds.map(async (photoId, idx) => {
+          const url = await getPhotoFromDB(photoId);
+          if (!url) return '';
+          return `
+            <div class="recipe-photo-thumb-wrap">
+              <img src="${url}" alt="Recipe photo ${idx + 1}" class="recipe-photo-thumb" />
+              <button type="button" class="recipe-photo-remove-btn" onclick="removeExistingFormPhoto(${idx})">Remove</button>
+            </div>
+          `;
+        })
+      );
+      container.innerHTML = items.filter(Boolean).join('');
+    }
+
+    function removeExistingFormPhoto(index) {
+      formExistingPhotoIds.splice(index, 1);
+      renderFormExistingPhotos();
+    }
+
+    function renderFormStagedPhotos() {
+      const container = document.getElementById('rec-staged-photos');
+      if (!container) return;
+      if (!formStagedPhotos.length) {
+        container.innerHTML = '';
+        return;
+      }
+      container.innerHTML = formStagedPhotos
+        .map(
+          (p, idx) => `
+          <div class="recipe-photo-thumb-wrap">
+            <img src="${p.dataUrl}" alt="New photo ${idx + 1}" class="recipe-photo-thumb" />
+            <button type="button" class="recipe-photo-remove-btn" onclick="removeStagedFormPhoto(${idx})">Remove</button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function removeStagedFormPhoto(index) {
+      formStagedPhotos.splice(index, 1);
+      renderFormStagedPhotos();
+    }
+
+    async function handleRecipeFormPhotoFiles(fileList) {
+      const files = [...(fileList || [])];
+      for (const file of files) {
+        const dataUrl = await readFileAsDataUrl(file);
+        formStagedPhotos.push({
+          id: `photo_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          dataUrl
+        });
+      }
+      renderFormStagedPhotos();
+    }
+
+    async function openRecipeForm(id = '') {
+      document.getElementById('edit-recipe-id').value = id;
+      document.getElementById('rec-photo-camera').value = '';
+      document.getElementById('rec-photo-gallery').value = '';
+      document.getElementById('rec-new-category-input').value = '';
+      formStagedPhotos = [];
+
+      if (id) {
+        const r = recipes.find((item) => item.id === id);
+        if (!r) return;
+        document.getElementById('recipe-form-title').textContent = 'Edit Recipe';
+        document.getElementById('rec-title').value = r.title || '';
+        formSelectedCategories = new Set(normalizeCategoryList(r.categories, r.category));
+        document.getElementById('rec-method').value = r.method || '';
+        document.getElementById('rec-servings').value = r.servings || '';
+        document.getElementById('rec-cook-mins').value = r.cookMinutes || '';
+        document.getElementById('rec-notes').value = r.notes || '';
+        document.getElementById('rec-pressure-cooker').checked = Boolean(r.isPressureCooker);
+        document.getElementById('rec-ingredients').value = (r.ingredients || []).join('\n');
+        document.getElementById('rec-instructions').value = r.instructions || '';
+        formExistingPhotoIds = Array.isArray(r.photos) ? [...r.photos] : [];
+      } else {
+        document.getElementById('recipe-form-title').textContent = 'Add Recipe';
+        document.getElementById('rec-title').value = '';
+        const initialCat = activeCategory !== 'All' ? activeCategory : 'Dinner';
+        formSelectedCategories = new Set([initialCat]);
+        document.getElementById('rec-method').value = '';
+        document.getElementById('rec-servings').value = '';
+        document.getElementById('rec-cook-mins').value = '';
+        document.getElementById('rec-notes').value = '';
+        document.getElementById('rec-pressure-cooker').checked = false;
+        document.getElementById('rec-ingredients').value = '';
+        document.getElementById('rec-instructions').value = '';
+        formExistingPhotoIds = [];
+      }
+
+      renderFormCategoryChips();
+      await renderFormExistingPhotos();
+      renderFormStagedPhotos();
+      document.getElementById('recipe-form-modal').classList.add('open');
+    }
+
+    function closeRecipeForm() {
+      formStagedPhotos = [];
+      document.getElementById('recipe-form-modal').classList.remove('open');
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveRecipe() {
+      const title = document.getElementById('rec-title').value.trim();
+      if (!title) {
+        showToast('Enter a recipe title');
+        return;
+      }
+
+      const existingId = document.getElementById('edit-recipe-id').value;
+      const id = existingId || `rec_${Date.now()}`;
+      const existing = recipes.find((r) => r.id === id);
+      const previousPhotos = existing && Array.isArray(existing.photos) ? existing.photos : [];
+
+      for (const staged of formStagedPhotos) {
+        await savePhotoToDB(staged.id, staged.dataUrl);
+      }
+
+      const finalPhotos = [
+        ...formExistingPhotoIds,
+        ...formStagedPhotos.map((p) => p.id)
+      ];
+
+      for (const oldId of previousPhotos) {
+        if (!finalPhotos.includes(oldId)) {
+          deletePhotoFromDB(oldId);
+        }
+      }
+
+      const categories = normalizeCategoryList([...formSelectedCategories], 'Dinner');
+      const isPressureCooker = document.getElementById('rec-pressure-cooker').checked;
+      const methodInput = document.getElementById('rec-method').value.trim();
+
+      const recipeObj = {
+        id,
+        title,
+        categories,
+        category: categories[0] || 'Dinner',
+        method: methodInput || (isPressureCooker ? 'Pressure Cooker' : ''),
+        servings: document.getElementById('rec-servings').value.trim(),
+        notes: document.getElementById('rec-notes').value.trim(),
+        cookMinutes: Number(document.getElementById('rec-cook-mins').value) || 0,
+        isPressureCooker,
+        ingredients: document
+          .getElementById('rec-ingredients')
+          .value.split('\n')
+          .map((l) => l.trim())
+          .filter(Boolean),
+        instructions: document.getElementById('rec-instructions').value.trim(),
+        photos: finalPhotos
+      };
+
+      if (existingId) {
+        recipes = recipes.map((r) => (r.id === id ? recipeObj : r));
+      } else {
+        recipes.unshift(recipeObj);
+      }
+
+      ensureCategoriesRegistered(categories);
+      persistRecipes();
+      closeRecipeForm();
+      showToast('Recipe saved');
+    }
+
+    function deleteRecipe(id) {
+      selectedRecipeIds.delete(id);
+      recipeScaleInputs.delete(id);
+      updateCookSelectedButton();
+      const target = recipes.find((r) => r.id === id);
+      if (target && Array.isArray(target.photos)) {
+        for (const photoId of target.photos) {
+          deletePhotoFromDB(photoId);
+        }
+      }
+      deletePhotoFromDB(id);
+      recipes = recipes.filter((r) => r.id !== id);
+      persistRecipes();
+      showToast('Recipe deleted');
+    }
+
+    async function viewRecipe(id) {
+      const r = recipes.find((item) => item.id === id);
+      if (!r) return;
+
+      const cats = normalizeCategoryList(r.categories, r.category);
+      const photos = Array.isArray(r.photos) ? r.photos.filter(Boolean) : [];
+      const totalMins = getTotalMinutes(r);
+      const timeLabel = formatDurationLabel(totalMins);
+      const scaleVal = getRecipeScaleDisplay(r.id);
+      const factor = getRecipeScaleFactor(r.id);
+
+      const photoUrls = (
+        await Promise.all(photos.map((pid) => getPhotoFromDB(pid)))
+      ).filter(Boolean);
+
+      const pills = [
+        ...cats.map((c) => `<span class="chip chip-purple">${c}</span>`),
+        r.method ? `<span class="chip chip-blue">${r.method}</span>` : '',
+        timeLabel ? `<span class="chip chip-blue">${timeLabel}</span>` : '',
+        r.servings ? `<span class="chip chip-blue">${r.servings}</span>` : '',
+        r.notes ? `<span class="chip chip-notes">Has Notes</span>` : ''
+      ]
+        .filter(Boolean)
+        .join('');
+
+      const galleryHtml = photoUrls.length
+        ? `<div class="recipe-photo-strip" style="margin-bottom:12px;">${photoUrls
+            .map((url, idx) => `<img src="${url}" alt="${r.title} photo ${idx + 1}" class="recipe-photo-thumb" />`)
+            .join('')}</div>`
+        : '';
+
+      const detail = document.getElementById('recipe-detail-content');
+      detail.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <h3 style="margin:0;">${r.title}</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('recipe-detail-modal').classList.remove('open')">Close</button>
+        </div>
+        ${galleryHtml}
+        <div class="chip-wrap">${pills}</div>
+        <div class="recipe-scale-bar">
+          <label class="recipe-scale-label" for="modal-scale-${r.id}">Batch Scale</label>
+          <div class="recipe-scale-controls">
+            <input
+              type="text"
+              id="modal-scale-${r.id}"
+              data-scale-input="${r.id}"
+              class="recipe-scale-input"
+              inputmode="decimal"
+              value="${scaleVal}"
+              aria-label="Modal batch scale for ${r.title}"
+              oninput="handleRecipeScaleInput('${r.id}', this.value)"
+              onblur="handleRecipeScaleBlur('${r.id}')"
+            />
+            <span class="recipe-scale-suffix">&times;</span>
+          </div>
+        </div>
+        ${r.notes ? `<p style="background:var(--bg);border:1px solid var(--border);padding:10px;border-radius:10px;font-size:0.88rem;margin:0 0 12px;"><strong>Notes:</strong> ${r.notes}</p>` : ''}
+        <h4 style="margin:8px 0 6px;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.4px;color:var(--text-muted);">Ingredients</h4>
+        <ul id="modal-ing-list-${r.id}" style="padding-left:20px;margin:0 0 14px;line-height:1.45;">
+          ${(r.ingredients || []).map((i) => `<li style="margin-bottom:4px;">${scaleIngredientLine(i, factor)}</li>`).join('')}
+        </ul>
+        <h4 style="margin:8px 0 6px;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.4px;color:var(--text-muted);">Instructions</h4>
+        ${formatStepsList(r.instructions)}
+        <div class="row-2" style="margin-top:12px;">
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('recipe-detail-modal').classList.remove('open'); openRecipeForm('${r.id}')">Edit Recipe</button>
+          <button type="button" class="btn btn-blue" onclick="shareRecipe('${r.id}')">Share Recipe</button>
+        </div>
+      `;
+      document.getElementById('recipe-detail-modal').classList.add('open');
+    }
+
+    async function shareRecipe(id) {
+      const r = recipes.find((item) => item.id === id);
+      if (!r) return;
+
+      const factor = getRecipeScaleFactor(id);
+      const scaleVal = getRecipeScaleDisplay(id);
+      const cats = normalizeCategoryList(r.categories, r.category).join(', ');
+      const steps = String(r.instructions || '')
+        .split(/\n+/)
+        .map((line) => line.replace(/^\s*(\d+[\.\)]\s*|[-*•]\s*)/, '').trim())
+        .filter(Boolean)
+        .map((line, idx) => `${idx + 1}. ${line}`)
+        .join('\n');
+
+      const shareText = [
+        r.title,
+        `Categories: ${cats || 'General'}${r.method ? ` | ${r.method}` : ''}${Math.abs(factor - 1) > 1e-9 ? ` | Scale: ${scaleVal}x` : ''}`,
+        r.notes ? `Notes: ${r.notes}` : '',
+        '',
+        'Ingredients:',
+        ...(r.ingredients || []).map((i) => `- ${scaleIngredientLine(i, factor)}`),
+        '',
+        'Instructions:',
+        steps
+      ]
+        .filter((line) => line !== undefined)
+        .join('\n');
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: r.title, text: shareText });
+          return;
+        } catch {}
+      }
+
+      try {
+        await navigator.clipboard.writeText(shareText);
+        showToast('Recipe copied to clipboard');
+      } catch {
+        showToast('Could not share recipe');
+      }
+    }
+
+    async function autoCategorizeRecipe() {
+      const title = document.getElementById('rec-title').value.trim();
+      const ingredients = document.getElementById('rec-ingredients').value.trim();
+      if (!title && !ingredients) {
+        showToast('Enter a title or ingredients first');
+        return;
+      }
+
+      try {
+        const availableCats = getAllAvailableCategories().join(', ');
+        const prompt = `Categorize this recipe into 1 to 3 short categories (preferring from [${availableCats}] if appropriate, or concise custom categories) and indicate if it uses a pressure cooker / Instant Pot / Ninja Foodi. Respond ONLY in JSON: {"categories":["..."],"method":"...","isPressureCooker":true/false}. Title: ${title}. Ingredients: ${ingredients}`;
+        const reply = await callGeminiGenerate([{ text: prompt }]);
+        if (!reply) return;
+
+        const parsed = parseJsonBlock(reply);
+        const suggestedCats = normalizeCategoryList(parsed.categories, parsed.category);
+        if (suggestedCats.length) {
+          ensureCategoriesRegistered(suggestedCats);
+          formSelectedCategories = new Set(suggestedCats);
+          renderFormCategoryChips();
+        }
+        if (parsed.method) document.getElementById('rec-method').value = parsed.method;
+        if (typeof parsed.isPressureCooker === 'boolean') {
+          document.getElementById('rec-pressure-cooker').checked = parsed.isPressureCooker;
+        }
+        showToast('Categorized with AI');
+      } catch (err) {
+        showToast('Could not categorize recipe');
+      }
+    }
+
+    async function cookRecipe(id) {
+      const r = recipes.find((item) => item.id === id);
+      if (!r) return;
+      const factor = getRecipeScaleFactor(id);
+      const scaleVal = getRecipeScaleDisplay(id);
+      const scaledIngredients = (r.ingredients || []).map((i) => scaleIngredientLine(i, factor));
+      const cats = normalizeCategoryList(r.categories, r.category).join(', ');
+      const scaleLabel = Math.abs(factor - 1) > 1e-9 ? `${scaleVal}x` : '';
+      addHistoryEntry(`Cooked ${r.title}`, [cats || 'General', scaleLabel].filter(Boolean).join(' • '));
+
+      if (!pantry.length) {
+        showToast(`Logged ${r.title} to History`);
+        return;
+      }
+
+      try {
+        showToast('Deducting used ingredients...');
+        const prompt = `You are a kitchen inventory assistant. Deduct the recipe ingredients from the current inventory stock and return the updated list. Remove items that reach 0. Respond ONLY with a JSON array of objects:
+[{"name":"...","qtyNum":2,"unit":"lb bags","location":"Pantry"}]
+Current Inventory: ${JSON.stringify(pantry)}
+Recipe Cooked: ${r.title} (Scale: ${scaleVal}x)
+Recipe Ingredients: ${JSON.stringify(scaledIngredients)}`;
+
+        const reply = await callGeminiGenerate([{ text: prompt }]);
+        if (!reply) return;
+
+        const updated = parseJsonBlock(reply);
+        if (Array.isArray(updated)) {
+          pantry = normalizePantryArray(updated);
+          persistPantry();
+          showToast(`Inventory updated after cooking ${r.title}`);
+        }
+      } catch (err) {
+        showToast('Logged recipe; inventory update skipped');
+      }
+    }
+
+    // --- AI Image Scanners (Camera + Stored Photo for Recipe & Inventory) ---
+    function bindScanPair(mode, cameraInputId, galleryInputId, previewId) {
+      const camEl = document.getElementById(cameraInputId);
+      const galEl = document.getElementById(galleryInputId);
+      const previewEl = document.getElementById(previewId);
+
+      const handleChange = async (file, otherInputEl) => {
+        if (!file) {
+          activeScanFiles[mode] = null;
+          if (previewEl) {
+            previewEl.style.display = 'none';
+            previewEl.removeAttribute('src');
+          }
+          return;
+        }
+        if (otherInputEl) otherInputEl.value = '';
+        activeScanFiles[mode] = file;
+        if (previewEl) {
+          previewEl.src = await readFileAsDataUrl(file);
+          previewEl.style.display = 'block';
+        }
+      };
+
+      camEl?.addEventListener('change', (e) => handleChange(e.target.files?.[0] || null, galEl));
+      galEl?.addEventListener('change', (e) => handleChange(e.target.files?.[0] || null, camEl));
+    }
+
+    function clearScanPair(mode, cameraInputId, galleryInputId, previewId) {
+      activeScanFiles[mode] = null;
+      const camEl = document.getElementById(cameraInputId);
+      const galEl = document.getElementById(galleryInputId);
+      const previewEl = document.getElementById(previewId);
+      if (camEl) camEl.value = '';
+      if (galEl) galEl.value = '';
+      if (previewEl) {
+        previewEl.style.display = 'none';
+        previewEl.removeAttribute('src');
+      }
+    }
+
+    async function scanImageWithAI(mode) {
+      const isRecipe = mode === 'recipe';
+      const camId = isRecipe ? 'recipe-camera-input' : 'pantry-camera-input';
+      const galId = isRecipe ? 'recipe-gallery-input' : 'pantry-gallery-input';
+      const previewId = isRecipe ? 'recipe-scan-preview' : 'pantry-scan-preview';
+      const btnId = isRecipe ? 'btn-scan-recipe' : 'btn-scan-pantry';
+
+      const file =
+        activeScanFiles[mode] ||
+        document.getElementById(camId)?.files?.[0] ||
+        document.getElementById(galId)?.files?.[0];
+
+      if (!file) {
+        showToast('Take a photo or choose a stored photo first');
+        return;
+      }
+
+      const btn = document.getElementById(btnId);
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Scanning...';
+
+      try {
+        const dataUrl = await readFileAsDataUrl(file);
+        const base64Data = dataUrl.split(',')[1];
+        const mimeType = file.type || 'image/jpeg';
+
+        const prompt = isRecipe
+          ? `Extract the recipe from this image. Respond ONLY with JSON: {"title":"...","categories":["..."],"method":"...","cookMinutes":15,"servings":"","notes":"","isPressureCooker":false,"ingredients":["..."],"instructions":["Step 1...","Step 2..."]}`
+          : `Extract all grocery or kitchen inventory food items and quantities visible in this image and merge them into the current inventory. Respond ONLY with a JSON array of objects: [{"name":"...","qtyNum":1,"unit":"","location":"Pantry"}]. Current Inventory: ${JSON.stringify(pantry)}`;
+
+        const reply = await callGeminiGenerate([
+          { text: prompt },
+          { inline_data: { mime_type: mimeType, data: base64Data } }
+        ]);
+
+        if (reply) {
+          const parsed = parseJsonBlock(reply);
+          if (isRecipe && parsed.title) {
+            const id = `rec_${Date.now()}`;
+            const stepsText = Array.isArray(parsed.instructions)
+              ? parsed.instructions.join('\n')
+              : String(parsed.instructions || '');
+            const cats = normalizeCategoryList(parsed.categories, parsed.category || 'Scanned');
+
+            recipes.unshift({
+              id,
+              title: parsed.title,
+              categories: cats,
+              category: cats[0] || 'Scanned',
+              method: parsed.method || (parsed.isPressureCooker ? 'Pressure Cooker' : ''),
+              servings: String(parsed.servings || ''),
+              notes: String(parsed.notes || ''),
+              cookMinutes: Number(parsed.cookMinutes) || 0,
+              isPressureCooker: Boolean(parsed.isPressureCooker),
+              ingredients: Array.isArray(parsed.ingredients) ? parsed.ingredients.map((i) => formatMealIngredient(i)).filter(Boolean) : [],
+              instructions: stepsText,
+              photos: []
+            });
+            ensureCategoriesRegistered(cats);
+            persistRecipes();
+            addHistoryEntry('Scanned Recipe Photo', parsed.title);
+            clearScanPair('recipe', camId, galId, previewId);
+            showToast(`Added "${parsed.title}" (photo not saved)`);
+          } else if (!isRecipe && Array.isArray(parsed)) {
+            pantry = normalizePantryArray(parsed);
+            persistPantry();
+            addHistoryEntry('Scanned Inventory Photo', `${pantry.length} total items`);
+            clearScanPair('pantry', camId, galId, previewId);
+            switchView('inventory', document.querySelector('.nav-btn[data-view="inventory"]'));
+            showToast('Scanned items added to inventory');
+          }
+        }
+      } catch (err) {
+        showToast('Could not read image');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+
+    // --- Backup & Restore ---
+    function getBackupPayload() {
+      return JSON.stringify(
+        {
+          recipes,
+          customCategories,
+          pantry,
+          inventory: pantry,
+          history: historyLog,
+          exportedAt: new Date().toISOString()
+        },
+        null,
+        2
+      );
+    }
+
+    function exportBackupFile() {
+      const blob = new Blob([getBackupPayload()], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kitchen-manager-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      addHistoryEntry('Exported JSON Backup');
+    }
+
+    async function copyBackupClipboard() {
+      try {
+        await navigator.clipboard.writeText(getBackupPayload());
+        showToast('Backup JSON copied to clipboard');
+      } catch {
+        showToast('Clipboard copy failed');
+      }
+    }
+
+    function triggerImportFile() {
+      document.getElementById('import-json-file').click();
+    }
+
+    function togglePasteBox() {
+      const box = document.getElementById('paste-json-area');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function handleBackupFileSelected(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      document.getElementById('paste-json-area').style.display = 'block';
+      document.getElementById('import-json-text').value = text;
+      importBackupData();
+    }
+
+    function importBackupData() {
+      try {
+        const raw = document.getElementById('import-json-text').value.trim();
+        if (!raw) {
+          showToast('Paste or select a JSON backup first');
+          return;
+        }
+        const data = JSON.parse(raw);
+
+        let importedRecipes = [];
+        let importedInventory = [];
+        let importedHistory = [];
+
+        if (Array.isArray(data)) {
+          const looksLikeRecipes = data.some((x) => x && (x.ingredients || x.instructions || x.steps));
+          if (looksLikeRecipes) {
+            importedRecipes = normalizeRecipeArray(data);
+          } else {
+            importedInventory = normalizePantryArray(data);
+          }
+        } else if (data && typeof data === 'object') {
+          const recSource = data.recipes || data.recipeList || data.savedRecipes || [];
+          const invSource =
+            data.pantry ||
+            data.inventory ||
+            data.items ||
+            data.pantryItems ||
+            data.stock ||
+            [];
+          importedRecipes = normalizeRecipeArray(recSource);
+          importedInventory = normalizePantryArray(invSource);
+          if (Array.isArray(data.customCategories)) {
+            customCategories = [...new Set([...customCategories, ...data.customCategories.map((c) => String(c || '').trim()).filter(Boolean)])];
+            persistCustomCategories();
+          }
+          if (Array.isArray(data.history)) importedHistory = data.history;
+        }
+
+        if (importedRecipes.length) {
+          recipes = importedRecipes;
+          persistRecipes();
+        }
+        if (importedInventory.length) {
+          pantry = importedInventory;
+          persistPantry();
+        }
+        if (importedHistory.length) {
+          historyLog = importedHistory;
+          localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyLog));
+          renderHistory();
+        }
+
+        if (!importedRecipes.length && !importedInventory.length) {
+          showToast('No recipes or inventory items found in JSON');
+          return;
+        }
+
+        document.getElementById('import-json-text').value = '';
+        addHistoryEntry('Restored JSON Backup', `${importedRecipes.length} recipes, ${importedInventory.length} items`);
+        showToast(`Restored ${importedRecipes.length} recipes & ${importedInventory.length} inventory items`);
+      } catch {
+        showToast('Invalid JSON backup');
+      }
+    }
+
+    // --- App Boot ---
+    window.addEventListener('DOMContentLoaded', async () => {
+      setupIosWebAppSupport();
+      requestPersistentBrowserStorage();
+
+      const savedClearance = localStorage.getItem(STORAGE_CLEARANCE);
+      setNavClearance(savedClearance !== null ? savedClearance : 48);
+
+      bindScanPair('recipe', 'recipe-camera-input', 'recipe-gallery-input', 'recipe-scan-preview');
+      bindScanPair('pantry', 'pantry-camera-input', 'pantry-gallery-input', 'pantry-scan-preview');
+
+      document.getElementById('rec-photo-camera')?.addEventListener('change', async (e) => {
+        await handleRecipeFormPhotoFiles(e.target.files);
+        e.target.value = '';
+      });
+      document.getElementById('rec-photo-gallery')?.addEventListener('change', async (e) => {
+        await handleRecipeFormPhotoFiles(e.target.files);
+        e.target.value = '';
+      });
+
+      await initIndexedDB();
+      renderMealFilterChips();
+      renderCategoryPills();
+      renderFormCategoryChips();
+      renderRecipes();
+      renderLocationPills();
+      renderPantry();
+      renderHistory();
+      ensureWorkingApiKey({ promptIfMissing: true });
+    });
+  </script>
+</body>
+</html>
